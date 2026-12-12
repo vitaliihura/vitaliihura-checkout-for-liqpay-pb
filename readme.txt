@@ -1,140 +1,146 @@
-=== VitaliiHura Checkout for LiqPay ===
+=== Fluko Payments with LiqPay for WooCommerce ===
 Contributors: vitaliihura
-Tags: liqpay, лікпей, приват24, privat24, woocommerce
-Requires at least: 6.5
-Tested up to: 7.1
-Requires PHP: 7.4
-Stable tag: 1.0.1
+Tags: liqpay, privat24, woocommerce, payment gateway, ukraine
+Requires at least: 6.7
+Tested up to: 7.2
+Requires PHP: 8.1
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Accept card, Apple Pay, Google Pay and Privat24 payments in WooCommerce through the LiqPay payment service.
+Take card, Apple Pay, Google Pay and Privat24 payments in WooCommerce through LiqPay. Refunds right from the order screen.
 
 == Description ==
 
-A complete LiqPay integration for WooCommerce. Customers pay on the LiqPay page and come back to your shop; the plugin verifies the notification LiqPay sends, updates the order and records the transaction details a shop needs for accounting and support.
+This plugin adds LiqPay to your WooCommerce checkout. The customer pays on the secure LiqPay page by card, Apple Pay, Google Pay or Privat24 and comes back to your store. The order is marked as paid on its own.
 
-This plugin is not affiliated with, endorsed by or built by LiqPay or PrivatBank.
+The plugin is free, there is no paid version. It is an independent plugin, not made or supported by LiqPay or PrivatBank.
 
 = What it does =
 
-Customers are handed to the LiqPay page and pay there with whatever you have enabled: card, Apple Pay, Google Pay or Privat24. You can narrow that list per shop or leave the choice to your LiqPay account. The credit, QR code, cash and invoice methods LiqPay also offers are not available yet.
-
-Refunds work from the WooCommerce order screen, in full or in part. A full refund made inside the LiqPay account is picked up and recorded against the order; LiqPay does not report a partial refund made there, so that one has to be recorded by hand. The order screen shows what was charged, what LiqPay took as commission and how much of it went back.
-
-Marketplaces can split a payment between several recipients through a filter.
-
-Notifications from LiqPay are verified against your private key, deduplicated, and processed under a per-order database lock, so two notifications arriving at once cannot both change the same order. A confirmation is refused unless it names the currency and an amount that covers the order, and a test-mode payment can never settle a live order. Every status LiqPay documents is recognised, including the ones where the customer still has something to do.
-
-If a notification never arrives, the shop asks LiqPay itself the moment the customer lands back on the order received page, and an hourly check covers the customers who never came back. There is also a button on the order screen to do it on demand.
-
-Multilingual shops get per-language fields for everything a customer reads: the payment method name, its description and the payment purpose. The language switch appears only when the site actually has more than one language, and an empty translation falls back to the default one. The language list is read from Polylang, WPML or TranslatePress, and the values are resolved from the language of the order rather than the language of whoever is looking at the order, so a customer who bought in English does not find a Ukrainian line on their card statement.
-
-Test mode uses a separate key pair and can be limited to shop managers, so you can try it on a live shop without customers seeing the method. The gateway works with High-Performance Order Storage and with both the block based and the classic checkout.
-
-The settings screen opens with whether the connection works, which mode the shop is in and when LiqPay last called, and there is a button to check the keys without taking a payment. Settings are grouped by subject with an index beside them, and the screen works on a phone.
+* Works with the block checkout, the classic checkout and the order pay page.
+* Marks an order as paid only after LiqPay confirms the payment and the amount and currency match the order.
+* If the confirmation from LiqPay is late or lost, the plugin asks LiqPay itself. You can also check any order with one click.
+* Full and partial refunds from the order screen.
+* The order shows the LiqPay payment ID, the masked card number, the bank and the LiqPay fee.
+* Test mode with sandbox keys. While you test, the method can be shown to store managers only.
+* The method can follow the look of your theme or use the Fluko style, with a preview before you save.
+* On a multilingual store (Polylang, WPML or TranslatePress) the method name, description and payment purpose can be set for each language.
+* Diagnostics and a log help you find the cause when something goes wrong. Card details and keys never get into the log.
 
 = Requirements =
 
-* WooCommerce 8.2 or newer.
-* A LiqPay merchant account with a public and private key.
-* Payments in UAH, USD or EUR, and the merchant account has to be enabled for the one you sell in. LiqPay accepts no other currency.
+* WordPress 6.7 or newer, WooCommerce 10.0 or newer, PHP 8.1 or newer.
+* A LiqPay merchant account with a public and a private key.
+* The store sells in UAH, USD or EUR.
 
-Split payments have to be switched on for your merchant account by LiqPay before they work. The plugin surfaces the error LiqPay returns when a feature is not available.
+= Source code =
 
-= Development =
+The plugin ships with its full source, including the uncompressed JavaScript and SCSS in `assets/src`. The same code is on GitHub: https://github.com/vitaliihura/vitaliihura-checkout-for-liqpay-pb. To build the assets run `npm ci && npm run build`.
 
-The source lives at https://github.com/vitaliihura/vitaliihura-checkout-for-liqpay-pb. Bug reports and patches are welcome there.
+= Fonts =
 
-== Third-Party Services ==
+The plugin settings screens use the Inter and Unbounded fonts. They are bundled with the plugin, load only on its own screens and are licensed under the SIL Open Font License 1.1: https://openfontlicense.org.
 
-This plugin connects your shop to LiqPay, a payment service operated by PrivatBank, so that it can process payments. Payments cannot be taken without contacting it.
+== External services ==
 
-Data is sent to LiqPay only after you enter your own LiqPay API keys and enable the payment method, and only for orders a customer chooses to pay with this method.
+The plugin works with LiqPay, a payment service of JSC CB PrivatBank (https://www.liqpay.ua/). Nothing is sent to LiqPay until you enter your keys and turn the payment method on.
 
-When a customer pays, the plugin sends to `https://www.liqpay.ua/api/3/checkout` and `https://www.liqpay.ua/api/request`: your public key, the order reference, the amount, the currency, the payment purpose text, the language, and the return and notification addresses of your site. Depending on the settings you enable, it may additionally send the billing name and address, and the product names and the order link.
+When a customer pays with LiqPay, their browser sends LiqPay the order number, amount, currency, payment purpose, the address to return to and the address for payment notifications, at https://www.liqpay.ua/api/3/checkout. The billing name and address and the product names are added only if you turn this on in the settings. The customer enters card details on the LiqPay page, your store never receives them.
 
-LiqPay sends back, and the plugin stores on the order, a payment status, its own payment identifiers, the payment method used, a masked card number, the card brand and issuing bank, the acquirer identifier, the authorisation code, the retrieval reference number and the commission.
+To check a payment status or make a refund, the plugin sends the order number, and for a refund the amount, to https://www.liqpay.ua/api/request. The key check on the settings screen sends one status request for an order number that does not exist.
 
-Notifications from LiqPay are received at an address on your site and are accepted only when the signature made with your private key matches.
+LiqPay sends payment notifications back to your store. The plugin saves the LiqPay payment ID, status, masked card number, bank and fee in the order.
 
-Wording you can paste into your own privacy policy is added under Tools, Privacy, Policy Guide. When a customer asks for their data to be removed, the masked card number and the issuing bank are cleared from the order along with the rest of the personal data WooCommerce removes.
-
-* Service: https://www.liqpay.ua/
-* Terms of use: https://www.liqpay.ua/en/information/terms
-* Privacy policy: https://privatbank.ua/personal-information
-* API documentation: https://www.liqpay.ua/en/doc
+Terms of use: https://www.liqpay.ua/en/information/terms
+Privacy policy: https://privatbank.ua/personal-information
 
 == Installation ==
 
-1. Install and activate the plugin.
-2. Go to WooCommerce, Settings, Payments and open LiqPay.
-3. Enter the public and private key from your LiqPay merchant account and enable the method.
-4. To try it first, tick Test mode and enter the sandbox key pair. Sandbox keys always begin with `sandbox_`.
-5. Place a test order. The notification address is sent with every payment, so there is nothing to configure on the LiqPay side.
-
-If another LiqPay plugin is already configured on the site, an offer to copy its keys and settings appears on the WooCommerce settings screen.
+1. Install and activate the plugin. WooCommerce has to be active.
+2. Open WooCommerce > Fluko LiqPay > Settings.
+3. Enter the public and private key from your LiqPay account and turn on Take payments with LiqPay.
+4. To try it first, switch Mode to Test and enter the sandbox keys.
+5. Place a test order. There is nothing to set up on the LiqPay side.
 
 == Frequently Asked Questions ==
 
-= Do I need to paste a callback URL into my LiqPay account? =
+= Do I need to set a callback URL in my LiqPay account? =
 
-No. The address is sent with every payment. It is shown under the settings if you need it for troubleshooting.
+No. The plugin tells LiqPay where to send the result with every payment.
 
-= An order stayed pending although the customer paid. =
+= The customer paid but the order is still pending. What now? =
 
-Usually it does not get that far. When the customer lands back on the order received page the shop asks LiqPay for the status straight away, so a lost notification is repaired within a second and without anyone noticing. If the customer closed the tab before returning, status recovery picks the order up on its hourly pass. You can also press Refresh from LiqPay on the order screen at any time.
+Open the order and click Check status now in the LiqPay box. The plugin also checks by itself when the customer returns to the store and later on a schedule. If nothing changes, look at WooCommerce > Fluko LiqPay > Diagnostics and ask in the support forum.
+
+= Payment checks run late. Why? =
+
+WordPress runs scheduled tasks only when someone visits the site. On a quiet site ask your host to run them from the server every minute, for example with WP-CLI: `wp action-scheduler run`. The Diagnostics tab tells you when tasks are late.
 
 = Which currencies are supported? =
 
-LiqPay accepts UAH, USD and EUR, and the payment method hides itself when the shop currency is anything else. Whether your own account can take dollars or euro is a matter of your agreement with LiqPay: many accounts are opened for hryvnia alone. If the shop sells in a currency the account does not hold, LiqPay refuses the payment and the reason appears on the order.
+UAH, USD and EUR. The method is hidden when the store sells in another currency.
 
-= Does it work with the block based checkout? =
+= Can I refund part of an order? =
 
-Yes, and with the classic shortcode checkout.
+Yes. Enter the amount in the WooCommerce refund form and click the refund button with the payment method name, not Refund manually.
 
-= I run a multilingual shop. What do I have to do? =
+= I run a multilingual store. What do I fill in? =
 
-Nothing beyond filling in the fields. When Polylang, WPML or TranslatePress is active, the title, the description and the payment purpose gain a language switch, and each language gets its own value. Leave a language empty and customers see the default one. The plugin does not register these strings in the string translation screen of your multilingual plugin, so there is only ever one place to edit them.
+Under Other languages each field has a version for every language of Polylang, WPML or TranslatePress. Leave a field empty to use the main language. The payment purpose follows the language the order was placed in.
 
-= Which multilingual plugins are supported? =
+= Why is there no LiqPay logo next to the method? =
 
-Polylang, WPML and TranslatePress are read directly for the language list. Weglot and other translation layers that work on the finished page need nothing from the plugin. On a shop with one language nothing changes and no switch appears.
+The plugin does not ship LiqPay or card logos. It shows a card icon, your own image or no icon. If you have a LiqPay contract, you can upload the logo from the LiqPay brand book as your own image.
 
-= Where are the logs? =
+= I update from version 1.0.1. What changes? =
 
-WooCommerce, Status, Logs. Errors are always recorded. Everything else only while logging is switched on in the settings. Card numbers, tokens and phone numbers are never written to the log.
+The plugin gets a new name and a new settings screen. The payment method, its settings, keys and unpaid orders carry over by themselves, and refunds of old orders work as before. Update WooCommerce to 10.0 or newer first.
 
-= I want to join the Ukrainian national cashback programme. What does the plugin do for it? =
+= Several shops or a staging copy use one LiqPay account. Is that a problem? =
 
-Nothing on its own, because the programme is settled between the seller, the tax service and the acquiring bank rather than by the shop software. The plugin's part is the fiscal receipt: switch fiscalisation on so every paid order reaches the LiqPay software cash register.
+No. Each site sends its own order numbers to LiqPay, so a copy of the store cannot mark orders of the live site as paid. You can also set your own prefix for the order numbers in the settings.
 
-The rest happens outside WooCommerce. The seller has to be on the general taxation system, run a cash register that reports to the tax service daily, and file an application for the sellers list through the Diia portal, signed with a qualified electronic signature. That application asks for the fiscal number of the cash register together with the Merchant ID and the Terminal ID of the bank terminal behind it. LiqPay issues that pair for the virtual terminal of your shop: ask for it in the "Help Online" chat of your LiqPay account, registration takes about a day. The fiscal number of the cash register is in the LiqPay account under the cash register menu, trading points.
+= Can my theme change how the method looks at checkout? =
 
-These identifiers belong in that application, not in the shop settings, which is why the plugin does not ask for them.
+Yes. Copy a file from the plugin templates folder to yourtheme/vitaliihura-checkout-for-liqpay/ and edit the copy.
 
-= Why is the LiqPay logo not included? =
+= Does my store see or keep card details? =
 
-The plugin ships neutral payment marks rather than someone else's trademark. If you want the LiqPay logo at checkout, download it from the LiqPay brand book, upload it to your media library and point the icon setting at it.
+No. Card details are entered on the LiqPay page. The order keeps only the masked card number LiqPay returns.
+
+= How do I report a security issue? =
+
+Write to support@vitaliihura.com with Security in the subject, not to the public support forum.
 
 == Screenshots ==
 
-1. The settings screen: connection state, the name and description customers see, live and sandbox keys.
-2. What LiqPay is asked to do: the methods on its page, the payment purpose in every site language, the link lifetime and the reference prefix.
+1. Settings: the method name and description with a preview of the checkout.
+2. Keys and mode: live and sandbox keys, test mode for store managers only.
+3. An order with the LiqPay box after a partial refund.
+4. The LiqPay method at the block checkout.
+5. Diagnostics: connection, recent errors and debug logging.
 
 == Changelog ==
 
+= 2.0.0 =
+* New name: Fluko Payments with LiqPay for WooCommerce. Settings, keys and unpaid orders carry over by themselves.
+* The plugin is rewritten and works with the current version of the LiqPay API.
+* Private keys are now stored encrypted.
+* New settings screen under WooCommerce > Fluko LiqPay: overview, settings with a checkout preview, diagnostics and a log.
+* The method can follow the look of your theme or use the Fluko style.
+* Problems are reported in Tools > Site Health.
+* Checkout templates can be changed in your theme.
+* Now needs PHP 8.1, WordPress 6.7 and WooCommerce 10.0.
+
 = 1.0.1 =
-* The description on the plugin page no longer breaks mid sentence.
-* Tags now match what shop owners actually search for.
+* Fixed the plugin description on the plugin page.
+* Updated the plugin tags.
 
 = 1.0.0 =
 * First release.
 
 == Upgrade Notice ==
 
-= 1.0.1 =
-Text of the plugin page only. Nothing changed in how the plugin works.
-
-= 1.0.0 =
-First release.
+= 2.0.0 =
+New name and a full rewrite. Settings, keys and unpaid orders carry over. Needs WooCommerce 10.0, WordPress 6.7 and PHP 8.1: update WooCommerce first, otherwise the payment method stops working.

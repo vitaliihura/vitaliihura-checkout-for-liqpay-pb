@@ -1,0 +1,224 @@
+// Storefront styles. Every selector sits in :where() so any theme rule wins
+// without !important; the plugin only supplies sensible defaults.
+@use "styles/tokens";
+
+:where(.fluko-liqpay-notice) {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 1em;
+    padding: 14px 18px;
+    color: var(--fluko-brand-ink);
+    background: var(--fluko-brand-paper-soft);
+    border: 1px solid var(--fluko-brand-line);
+    border-radius: var(--fluko-brand-radius-field);
+}
+
+:where(.fluko-liqpay-notice__text) {
+    margin: 0;
+}
+
+:where(.fluko-liqpay-notice__close) {
+    padding: 6px 14px;
+    color: var(--fluko-brand-paper);
+    font: inherit;
+    background: var(--fluko-brand-orange);
+    border: 0;
+    border-radius: var(--fluko-brand-radius-pill);
+    cursor: pointer;
+}
+
+:where(.fluko-liqpay-notice__close:hover) {
+    background: var(--fluko-brand-orange-hover);
+}
+
+:where(.fluko-liqpay-notice__close:focus-visible) {
+    outline: 2px solid var(--fluko-brand-orange-ink);
+    outline-offset: 2px;
+}
+
+// Inherit mode: the theme decides colours and shapes.
+:where([data-fluko-style="theme"].fluko-liqpay-notice) {
+    color: inherit;
+    background: transparent;
+    border-color: currentcolor;
+}
+
+// The LiqPay method at checkout. Two looks share the layout: spacing, the
+// lock icon and the badge shape. The theme look leaves fonts and colours to
+// the store; the Fluko look adds a card and its own colours. Rules weigh two
+// classes: enough to beat the element resets and the p and span rules of
+// classic themes (p { margin: 0 0 20px }, .entry-content p), while a store
+// can still restyle any part by aiming at these classes from its own CSS.
+// The none look gets no rules at all.
+.fluko-liqpay-method:where(:not([data-fluko-style="none"])) {
+    display: grid;
+    gap: 0.6em;
+}
+
+.fluko-liqpay-method:where(:not([data-fluko-style="none"]))
+    .fluko-liqpay-method__text {
+    display: flex;
+    gap: 0.5em;
+    align-items: flex-start;
+    margin: 0;
+    padding: 0;
+}
+
+.fluko-liqpay-method:where(:not([data-fluko-style="none"]))
+    .fluko-liqpay-method__icon {
+    flex: none;
+    width: 1em;
+    height: 1em;
+    margin: 0.2em 0 0;
+    opacity: 0.7;
+}
+
+.fluko-liqpay-method:where(:not([data-fluko-style="none"]))
+    .fluko-liqpay-method__test {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    font-size: 0.875em;
+}
+
+.fluko-liqpay-method:where(:not([data-fluko-style="none"]))
+    .fluko-liqpay-method__badge {
+    display: inline-flex;
+    padding: 0.15em 0.7em;
+    border: 1px solid color-mix(in srgb, currentcolor 35%, transparent);
+    border-radius: 999px;
+    font-size: 0.9em;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+// Theme look: the lock and the badge pick up the button colour and corner of
+// a block theme (StorefrontAssets reads them from theme.json); other themes
+// keep the text colour and the pill.
+.fluko-liqpay-method:where([data-fluko-style="theme"])
+    .fluko-liqpay-method__icon {
+    color: var(--fluko-liqpay-accent, currentcolor);
+}
+
+.fluko-liqpay-method:where([data-fluko-style="theme"])
+    .fluko-liqpay-method__badge {
+    border-color: var(
+        --fluko-liqpay-accent,
+        color-mix(in srgb, currentcolor 35%, transparent)
+    );
+    border-radius: var(--fluko-liqpay-radius, 999px);
+}
+
+.fluko-liqpay-method:where(:not([data-fluko-style="none"]))
+    .fluko-liqpay-method__credit {
+    margin: 0;
+    padding: 0;
+    font-size: 0.75em;
+}
+
+// Only the Fluko card dims the line: its colours are known. A theme's own
+// text colour is often just enough for small text, and dimming it fails
+// WCAG contrast on boxes like the Twenty Twenty-Five payment box.
+.fluko-liqpay-method:where([data-fluko-style="brand"])
+    .fluko-liqpay-method__credit {
+    opacity: 0.7;
+}
+
+// The name is a quiet link: no theme link colour, underline on hover. The
+// attribute selectors outweigh theme rules like Storefront's
+// .hentry .entry-content a, which would underline it.
+.fluko-liqpay-method[data-fluko-style]:not([data-fluko-style="none"])
+    .fluko-liqpay-method__credit
+    a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+        text-decoration: underline;
+    }
+}
+
+// Method icon next to the title. Classic themes size <img> icons in the list
+// themselves (Storefront floats them right), so only the inline card outline
+// and the block label get rules here.
+:where(svg.fluko-liqpay-icon) {
+    flex: none;
+    margin-inline-start: 0.5em;
+    vertical-align: middle;
+}
+
+:where(.fluko-liqpay-label) {
+    display: inline-flex;
+    gap: 0.5em;
+    align-items: center;
+}
+
+:where(.fluko-liqpay-label .fluko-liqpay-icon) {
+    margin-inline-start: 0;
+}
+
+// The rules above beat the browser rule for [hidden], so it is restated.
+.fluko-liqpay-method .fluko-liqpay-method__text[hidden],
+.fluko-liqpay-method .fluko-liqpay-method__test[hidden],
+.fluko-liqpay-method .fluko-liqpay-method__credit[hidden] {
+    display: none;
+}
+
+// Fluko style: a soft card, an orange lock and a pill badge, light or dark
+// to match the store background (data-fluko-scheme from storefront.js).
+.fluko-liqpay-method:where([data-fluko-style="brand"]) {
+    padding: 14px 16px;
+    border: 1px solid var(--fluko-brand-line);
+    border-radius: var(--fluko-brand-radius-field);
+    background: var(--fluko-brand-paper-soft);
+    color: var(--fluko-brand-ink);
+    line-height: 1.5;
+}
+
+.fluko-liqpay-method:where([data-fluko-style="brand"])
+    .fluko-liqpay-method__text {
+    color: inherit;
+}
+
+.fluko-liqpay-method:where([data-fluko-style="brand"])
+    .fluko-liqpay-method__icon {
+    color: var(--fluko-brand-orange);
+    opacity: 1;
+}
+
+.fluko-liqpay-method:where([data-fluko-style="brand"])
+    .fluko-liqpay-method__test {
+    color: var(--fluko-brand-ink-2);
+}
+
+.fluko-liqpay-method:where([data-fluko-style="brand"])
+    .fluko-liqpay-method__badge {
+    border-color: transparent;
+    background: var(--fluko-brand-orange-soft);
+    color: var(--fluko-brand-ink);
+}
+
+.fluko-liqpay-method:where(
+    [data-fluko-style="brand"][data-fluko-scheme="dark"]
+) {
+    border-color: rgb(255 255 255 / 0.14);
+    background: var(--fluko-brand-night-2);
+    color: var(--fluko-brand-paper);
+}
+
+.fluko-liqpay-method:where([data-fluko-style="brand"][data-fluko-scheme="dark"])
+    .fluko-liqpay-method__test {
+    color: var(--fluko-brand-night-text-2);
+}
+
+.fluko-liqpay-method:where([data-fluko-style="brand"][data-fluko-scheme="dark"])
+    .fluko-liqpay-method__badge {
+    background: rgb(255 74 28 / 0.18);
+    color: var(--fluko-brand-paper);
+}

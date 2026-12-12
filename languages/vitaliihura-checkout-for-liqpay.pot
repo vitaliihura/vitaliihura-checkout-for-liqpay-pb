@@ -1,22 +1,22 @@
 # Copyright (C) 2026 Vitalii Hura
-# This file is distributed under the GPLv2 or later.
+# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: VitaliiHura Checkout for LiqPay 1.0.0\n"
+"Project-Id-Version: Fluko Payments with LiqPay for WooCommerce 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vitaliihura-checkout-for-liqpay\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-05T12:21:51+00:00\n"
+"POT-Creation-Date: 2026-12-12T14:46:11+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vitaliihura-checkout-for-liqpay\n"
 
 #. Plugin Name of the plugin
 #: vitaliihura-checkout-for-liqpay.php
-msgid "VitaliiHura Checkout for LiqPay"
+msgid "Fluko Payments with LiqPay for WooCommerce"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: vitaliihura-checkout-for-liqpay.php
-msgid "Accept payments in WooCommerce through LiqPay: hosted checkout, refunds and status recovery."
+msgid "Accept LiqPay payments in WooCommerce: cards, Apple Pay, Google Pay and Privat24."
 msgstr ""
 
 #. Author of the plugin
@@ -36,1076 +36,1842 @@ msgstr ""
 
 #. Author URI of the plugin
 #: vitaliihura-checkout-for-liqpay.php
-msgid "https://github.com/vitaliihura"
+msgid "https://vitaliihura.com"
 msgstr ""
 
-#: includes/class-pglp-admin.php:24
-msgid "LiqPay Extended"
-msgstr ""
-
-#: includes/class-pglp-admin.php:25
-#: includes/class-pglp-admin.php:408
-#: includes/class-pglp-blocks.php:90
-#: includes/class-pglp-gateway.php:21
-#: includes/class-pglp-gateway.php:345
-#: assets/js/blocks.js:15
-msgid "LiqPay"
-msgstr ""
-
-#: includes/class-pglp-admin.php:26
-msgid "WooCommerce LiqPay"
-msgstr ""
-
-#: includes/class-pglp-admin.php:64
-msgid "Working…"
-msgstr ""
-
-#: includes/class-pglp-admin.php:65
-msgid "The request could not be completed."
-msgstr ""
-
-#: includes/class-pglp-admin.php:66
-#: includes/ui/class-pglp-ui.php:382
-msgid "Show"
-msgstr ""
-
-#: includes/class-pglp-admin.php:67
-msgid "Hide"
-msgstr ""
-
-#: includes/class-pglp-admin.php:68
+#: src/Admin/AdminAssets.php:32
 msgid "Copied"
 msgstr ""
 
-#: includes/class-pglp-admin.php:99
-#: includes/class-pglp-admin.php:137
-msgid "LiqPay payment"
+#: src/Admin/AdminAssets.php:35
+msgid "Checking..."
 msgstr ""
 
-#: includes/class-pglp-admin.php:136
-msgid "Reference"
+#: src/Admin/AdminAssets.php:36
+msgid "The check failed. Try again later."
 msgstr ""
 
-#: includes/class-pglp-admin.php:138
-msgid "Method"
+#: src/Admin/CheckoutPreview.php:57
+msgid "This preview is only for shop managers."
 msgstr ""
 
-#: includes/class-pglp-admin.php:139
-msgid "Card"
+#: src/Admin/CheckoutPreview.php:100
+#: src/Admin/GatewaySettingsTab.php:202
+msgid "Preview of the LiqPay method at checkout"
 msgstr ""
 
-#: includes/class-pglp-admin.php:140
-msgid "Card type"
+#: src/Admin/ConnectionCheck.php:42
+#: src/Admin/GatewaySettingsTab.php:73
+#: src/Kernel/Admin/Diagnostics.php:452
+#: src/Kernel/Health/ErrorNotice.php:106
+msgid "You are not allowed to do this."
 msgstr ""
 
-#: includes/class-pglp-admin.php:141
-msgid "Acquirer"
+#: src/Admin/ConnectionCheck.php:48
+msgid "There are no keys to check yet. Add them on the Settings tab."
 msgstr ""
 
-#: includes/class-pglp-admin.php:142
-msgid "RRN"
+#: src/Admin/ConnectionCheck.php:120
+msgid "LiqPay accepted the live keys."
 msgstr ""
 
-#: includes/class-pglp-admin.php:143
-msgid "Authorisation code"
+#: src/Admin/ConnectionCheck.php:121
+msgid "LiqPay accepted the sandbox keys."
 msgstr ""
 
-#: includes/class-pglp-admin.php:144
-msgid "3-D Secure"
+#: src/Admin/ConnectionCheck.php:126
+msgid "LiqPay rejected the live private key: the signature does not match. Copy the private key again from the LiqPay account."
 msgstr ""
 
-#: includes/class-pglp-admin.php:144
-#: includes/class-pglp-admin.php:388
-#: includes/class-pglp-admin.php:390
-msgid "Yes"
+#: src/Admin/ConnectionCheck.php:127
+msgid "LiqPay rejected the sandbox private key: the signature does not match. Copy the private key again from the LiqPay account."
 msgstr ""
 
-#: includes/class-pglp-admin.php:151
-msgid "Charged"
+#: src/Admin/ConnectionCheck.php:129
+msgid "LiqPay does not know the live public key. Copy it again from the LiqPay account."
 msgstr ""
 
-#: includes/class-pglp-admin.php:157
-msgid "Commission"
+#: src/Admin/ConnectionCheck.php:130
+msgid "LiqPay does not know the sandbox public key. Copy it again from the LiqPay account."
 msgstr ""
 
-#: includes/class-pglp-admin.php:166
-#: includes/class-pglp-admin.php:193
-#: includes/class-pglp-statuses.php:144
-msgid "Refunded"
+#: src/Admin/ConnectionCheck.php:131
+msgid "LiqPay did not answer. Check that the server can reach www.liqpay.ua and try again."
 msgstr ""
 
-#: includes/class-pglp-admin.php:170
-#: includes/class-pglp-admin.php:389
+#. translators: %s: LiqPay error code.
+#: src/Admin/ConnectionCheck.php:133
+#, php-format
+msgid "LiqPay refused the keys with the error %s."
+msgstr ""
+
+#: src/Admin/DiagnosticsTab.php:29
+msgid "Environment"
+msgstr ""
+
+#: src/Admin/DiagnosticsTab.php:30
+msgid "What the plugin needs from the server and WooCommerce."
+msgstr ""
+
+#: src/Admin/DiagnosticsTab.php:48
+msgid "8.1 or newer is required."
+msgstr ""
+
+#: src/Admin/DiagnosticsTab.php:56
+msgid "High-performance order storage is on."
+msgstr ""
+
+#: src/Admin/DiagnosticsTab.php:57
+msgid "Orders are stored as posts. The plugin works with both storages."
+msgstr ""
+
+#: src/Admin/DiagnosticsTab.php:62
+msgid "Private keys are encrypted"
+msgstr ""
+
+#: src/Admin/DiagnosticsTab.php:64
+msgid "The key comes from the WordPress salts. A separate FLUKO_LIQPAY_ENCRYPTION_KEY in wp-config.php keeps the keys readable if the salts change."
+msgstr ""
+
+#: src/Admin/DiagnosticsTab.php:65
+msgid "The key comes from FLUKO_LIQPAY_ENCRYPTION_KEY."
+msgstr ""
+
+#: src/Admin/DiagnosticsTab.php:73
+msgid "Scheduled tasks are late"
+msgstr ""
+
+#. translators: %d: number of overdue tasks.
+#: src/Admin/DiagnosticsTab.php:76
+#, php-format
+msgid "%d task is overdue, so status checks of unpaid orders may wait too. WP-Cron does not reach the site, set a server cron."
+msgid_plural "%d tasks are overdue, so status checks of unpaid orders may wait too. WP-Cron does not reach the site, set a server cron."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/DiagnosticsTab.php:80
+msgid "How to fix"
+msgstr ""
+
+#: src/Admin/DiagnosticsTab.php:83
+msgid "Scheduled tasks run on time"
+msgstr ""
+
+#: src/Admin/DiagnosticsTab.php:83
+msgid "Status checks of unpaid orders run when planned."
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:84
+msgid "Settings saved."
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:158
+msgid "Payment method"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:159
+#: src/Admin/OverviewTab.php:130
+msgid "Keys and mode"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:160
+msgid "Payment page"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:161
+msgid "Data sent to LiqPay"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:162
+msgid "Plugin"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:168
+msgid "Settings sections"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:177
+msgid "What customers see in the list of payment methods at checkout."
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:182
+#: src/Infrastructure/WooCommerce/Gateway.php:97
+msgid "Take payments with LiqPay"
+msgstr ""
+
+#. translators: %s: list of currencies.
+#: src/Admin/GatewaySettingsTab.php:184
+#, php-format
+msgid "The method appears at checkout for %s orders."
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:192
+msgid "Shown under the title when the customer picks the method."
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:199
+msgid "At checkout"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:208
+msgid "Store theme: the method looks like the rest of the checkout. Fluko style: a soft card with a lock icon, light or dark to match the store background."
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:209
+msgid "Drawn with the styles of the store theme and updated as you type."
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:217
+msgid "Both pairs of keys are in the LiqPay account, store settings, API section. Private keys are stored encrypted and never shown again."
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:220
 msgid "Mode"
 msgstr ""
 
-#: includes/class-pglp-admin.php:170
-#: includes/class-pglp-admin.php:389
-msgid "Test"
-msgstr ""
-
-#: includes/class-pglp-admin.php:193
-msgid "Partly refunded"
-msgstr ""
-
-#: includes/class-pglp-admin.php:209
-msgid "No payment yet"
-msgstr ""
-
-#: includes/class-pglp-admin.php:210
-msgid "Once the customer pays, the transaction details appear here."
-msgstr ""
-
-#: includes/class-pglp-admin.php:222
-msgid "Refresh from LiqPay"
-msgstr ""
-
-#: includes/class-pglp-admin.php:241
-msgid "You are not allowed to manage this order."
-msgstr ""
-
-#: includes/class-pglp-admin.php:248
-#: includes/class-pglp-api.php:169
-#: includes/class-pglp-gateway.php:264
-msgid "LiqPay API keys are not configured."
-msgstr ""
-
-#: includes/class-pglp-admin.php:258
-msgid "LiqPay has no record of a payment for this order yet."
-msgstr ""
-
-#. translators: %s: payment status reported by LiqPay.
-#: includes/class-pglp-admin.php:267
-#, php-format
-msgid "LiqPay reports: %s"
-msgstr ""
-
-#: includes/class-pglp-admin.php:285
-#: includes/class-pglp-admin.php:502
-msgid "You are not allowed to change payment settings."
-msgstr ""
-
-#: includes/class-pglp-admin.php:291
-msgid "The LiqPay gateway is not available."
-msgstr ""
-
-#: includes/class-pglp-admin.php:304
-msgid "Enter both keys first."
-msgstr ""
-
-#. translators: %s: transport error message.
-#: includes/class-pglp-admin.php:314
-#, php-format
-msgid "Your server could not reach LiqPay: %s"
-msgstr ""
-
-#: includes/class-pglp-admin.php:322
-msgid "LiqPay accepted these keys."
-msgstr ""
-
-#. translators: %s: message returned by LiqPay.
-#: includes/class-pglp-admin.php:331
-#, php-format
-msgid "LiqPay refused the request: %s"
-msgstr ""
-
-#: includes/class-pglp-admin.php:332
-msgid "no reason given."
-msgstr ""
-
-#: includes/class-pglp-admin.php:387
-msgid "Version"
-msgstr ""
-
-#: includes/class-pglp-admin.php:388
-#: includes/class-pglp-gateway.php:437
-msgid "Enabled"
-msgstr ""
-
-#: includes/class-pglp-admin.php:388
-#: includes/class-pglp-admin.php:390
-msgid "No"
-msgstr ""
-
-#: includes/class-pglp-admin.php:389
+#: src/Admin/GatewaySettingsTab.php:222
 msgid "Live"
 msgstr ""
 
-#: includes/class-pglp-admin.php:390
-msgid "Keys present"
+#: src/Admin/GatewaySettingsTab.php:223
+#: src/Admin/OrderPaymentBox.php:83
+msgid "Test"
 msgstr ""
 
-#: includes/class-pglp-admin.php:391
-msgid "Payment type"
+#: src/Admin/GatewaySettingsTab.php:226
+#: src/Admin/OverviewTab.php:152
+msgid "Payments take real money."
 msgstr ""
 
-#: includes/class-pglp-admin.php:392
-msgid "API version"
+#: src/Admin/GatewaySettingsTab.php:227
+msgid "Test payments use the sandbox keys and take no money."
 msgstr ""
 
-#: includes/class-pglp-admin.php:393
-#: includes/class-pglp-gateway-settings.php:359
-msgid "Notification URL"
+#: src/Admin/GatewaySettingsTab.php:228
+msgid "Keys of the other mode stay saved for refunds and status checks of its orders."
 msgstr ""
 
-#: includes/class-pglp-admin.php:394
-msgid "Last notification"
+#: src/Admin/GatewaySettingsTab.php:234
+msgid "In test mode show the method only to shop managers"
 msgstr ""
 
-#. translators: %s: human readable time difference.
-#: includes/class-pglp-admin.php:397
+#: src/Admin/GatewaySettingsTab.php:241
+msgid "How the LiqPay page looks for the customer and how long the payment link works."
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:251
+msgid "Only what the payment needs is sent by default."
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:253
+msgid "Billing name and address"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:253
+#: src/Infrastructure/WooCommerce/Gateway.php:221
+msgid "LiqPay uses them for fraud checks."
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:254
+msgid "Product names and the order link"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:254
+msgid "Shown in the payment details in the LiqPay account."
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:264
+msgid "Delete all plugin data and logs when the plugin is deleted"
+msgstr ""
+
+#. translators: %d: number of changed fields.
+#: src/Admin/GatewaySettingsTab.php:271
+#: src/Admin/GatewaySettingsTab.php:272
+msgid "All changes saved"
+msgstr ""
+
+#. translators: %d: number of changed fields.
+#: src/Admin/GatewaySettingsTab.php:272
+#, php-format
+msgid "Unsaved changes: %d"
+msgstr ""
+
+#. translators: %d: number of changed fields.
+#: src/Admin/GatewaySettingsTab.php:273
+msgid "Save changes"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:288
+msgid "Not set"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:290
+msgid "Not checked"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:292
+msgid "In use, checked"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:292
+msgid "Checked"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:294
+msgid "Rejected by LiqPay"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:301
+#: src/Infrastructure/WooCommerce/Gateway.php:158
+msgid "Live keys"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:301
+msgid "Sandbox keys"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:339
+msgid "Set in wp-config.php. Change them there."
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:343
+msgid "Set in the server environment. Change them there."
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:346
+msgid "Set in wp-config.php or the server environment. Change them there."
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:356
+#: src/Admin/GatewaySettingsTab.php:359
+#: src/Infrastructure/WooCommerce/Gateway.php:657
+msgid "Public key"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:381
+#: src/Admin/GatewaySettingsTab.php:391
+#: src/Admin/GatewaySettingsTab.php:403
+#: src/Infrastructure/WooCommerce/Gateway.php:658
+msgid "Private key"
+msgstr ""
+
+#. translators: %s: last four characters of the key.
+#: src/Admin/GatewaySettingsTab.php:386
+#, php-format
+msgid "Ends with %s"
+msgstr ""
+
+#. translators: %s: last four characters of the key.
+#: src/Admin/GatewaySettingsTab.php:396
+#, php-format
+msgid "Saved, ends with %s"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:399
+msgid "Replace"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:406
+#: src/Infrastructure/WooCommerce/Gateway.php:677
+msgid "The saved key cannot be read, probably because the WordPress salts changed. Enter the key again."
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:488
+msgid "Language"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:513
+msgid "Shown on the LiqPay page and on the card statement, up to 255 characters. A click on a placeholder inserts it."
+msgstr ""
+
+#. translators: %s: comma separated language names.
+#: src/Admin/GatewaySettingsTab.php:541
+#, php-format
+msgid "Other languages: %s"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:561
+msgid "An empty field shows the text above."
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:563
+msgid "Placeholders work in every language."
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:587
+msgid "LiqPay and card scheme logos do not ship with the plugin. A store with a LiqPay contract can use the logo from the LiqPay brand book as its own image."
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:592
+msgid "Used with My own image. Media Library address of a PNG, SVG or WebP image."
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:598
+msgid "px"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:609
+#: src/Infrastructure/WooCommerce/Gateway.php:210
+msgid "Payment link lifetime"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:613
+msgid "min"
+msgstr ""
+
+#: src/Admin/GatewaySettingsTab.php:615
+msgid "Zero follows the WooCommerce hold stock setting, or leaves the link open if that is off too."
+msgstr ""
+
+#. translators: %s: refunded amount with currency.
+#: src/Admin/Labels.php:25
+#, php-format
+msgid "Paid, refund %s"
+msgstr ""
+
+#: src/Admin/Labels.php:26
+msgid "Paid"
+msgstr ""
+
+#: src/Admin/Labels.php:27
+msgid "Refunded"
+msgstr ""
+
+#: src/Admin/Labels.php:28
+msgid "Waiting for payment"
+msgstr ""
+
+#: src/Admin/Labels.php:29
+msgid "On hold"
+msgstr ""
+
+#: src/Admin/Labels.php:30
+msgid "Failed"
+msgstr ""
+
+#: src/Admin/Labels.php:31
+msgid "Cancelled"
+msgstr ""
+
+#: src/Admin/Labels.php:52
+msgid "Callback"
+msgstr ""
+
+#: src/Admin/Labels.php:53
+msgid "Status check"
+msgstr ""
+
+#: src/Admin/Labels.php:54
+msgid "Refund"
+msgstr ""
+
+#: src/Admin/Labels.php:55
+#: src/Admin/LogTab.php:84
+msgid "Event"
+msgstr ""
+
+#: src/Admin/Labels.php:62
+#: src/Admin/OrderPaymentBox.php:296
+#: src/Infrastructure/WooCommerce/Gateway.php:135
+msgid "Card"
+msgstr ""
+
+#: src/Admin/Labels.php:66
+msgid "QR code"
+msgstr ""
+
+#: src/Admin/Labels.php:92
+msgid "A second payment came for an order that is already paid. Refund one of the two payments in the LiqPay account."
+msgstr ""
+
+#: src/Admin/Labels.php:93
+msgid "The order was marked paid without LiqPay, and LiqPay took a payment as well. If the order was paid another way, refund the LiqPay payment."
+msgstr ""
+
+#: src/Admin/Labels.php:94
+#: src/Infrastructure/Order/PaymentApplier.php:119
+msgid "The paid amount or currency does not match the order. Check the payment before shipping."
+msgstr ""
+
+#: src/Admin/Labels.php:95
+#: src/Infrastructure/Order/PaymentApplier.php:120
+msgid "The payment came after the order was cancelled. Fulfil the order or refund the payment."
+msgstr ""
+
+#: src/Admin/Labels.php:96
+#: src/Infrastructure/Order/PaymentApplier.php:121
+msgid "LiqPay reported a payment without a payment ID. Check it in the LiqPay account."
+msgstr ""
+
+#: src/Admin/Labels.php:97
+#: src/Infrastructure/Order/PaymentApplier.php:124
+msgid "A live payment arrived for an order created in test mode. Check it in the LiqPay account."
+msgstr ""
+
+#: src/Admin/Labels.php:98
+msgid "LiqPay put the order on hold. The order notes say why."
+msgstr ""
+
+#. translators: %s: time span such as 5 mins.
+#: src/Admin/Labels.php:110
 #, php-format
 msgid "%s ago"
 msgstr ""
 
-#: includes/class-pglp-admin.php:400
-msgid "Never"
+#: src/Admin/LogTab.php:47
+#: src/Admin/SettingsPage.php:115
+#: src/Kernel/Admin/Diagnostics.php:128
+msgid "Log"
 msgstr ""
 
-#: includes/class-pglp-admin.php:401
-#: includes/class-pglp-gateway-settings.php:365
-msgid "Status recovery"
-msgstr ""
-
-#: includes/class-pglp-admin.php:401
-msgid "Scheduled"
-msgstr ""
-
-#: includes/class-pglp-admin.php:401
-msgid "Off"
-msgstr ""
-
-#: includes/class-pglp-admin.php:402
-msgid "Site languages"
-msgstr ""
-
-#. translators: %s: name of the plugin the settings would come from.
-#: includes/class-pglp-admin.php:468
+#. translators: %d: number of days.
+#: src/Admin/LogTab.php:51
 #, php-format
-msgid "Settings from %s were found on this site. They can be copied into VitaliiHura Checkout for LiqPay so you do not have to enter your keys again."
+msgid "Callbacks, status checks and refunds. Kept for %d days."
 msgstr ""
 
-#: includes/class-pglp-admin.php:472
-msgid "Copy the settings"
+#: src/Admin/LogTab.php:61
+#: src/Kernel/Admin/Diagnostics.php:402
+msgid "Day"
 msgstr ""
 
-#: includes/class-pglp-admin.php:473
-msgid "No thanks"
+#: src/Admin/LogTab.php:63
+msgid "Latest events"
 msgstr ""
 
-#: includes/class-pglp-admin.php:588
-msgid "The LiqPay settings were copied. Check the keys and the payment method before you take an order."
+#: src/Admin/LogTab.php:70
+msgid "Order ID"
 msgstr ""
 
-#: includes/class-pglp-admin.php:593
-msgid "The shop you copied from blocked the amount on the card and captured it later. This version charges the card straight away, so that setting was not copied."
+#: src/Admin/LogTab.php:73
+#: src/Kernel/Admin/Diagnostics.php:408
+msgid "Show"
 msgstr ""
 
-#: includes/class-pglp-api.php:176
-msgid "The request is missing an action."
+#: src/Admin/LogTab.php:77
+msgid "No events for this filter."
 msgstr ""
 
-#. translators: %s: currency code, for example UAH.
-#: includes/class-pglp-api.php:184
+#: src/Admin/LogTab.php:82
+#: src/Kernel/Admin/Diagnostics.php:340
+#: src/Kernel/Admin/Diagnostics.php:349
+msgid "Time"
+msgstr ""
+
+#: src/Admin/LogTab.php:83
+#: src/Admin/OverviewTab.php:274
+msgid "Order"
+msgstr ""
+
+#: src/Admin/LogTab.php:85
+msgid "LiqPay status"
+msgstr ""
+
+#: src/Admin/LogTab.php:130
+msgid "Log pages"
+msgstr ""
+
+#. translators: 1: first event on the page, 2: last event on the page, 3: number of events.
+#: src/Admin/LogTab.php:135
 #, php-format
-msgid "LiqPay does not accept payments in %s."
+msgid "Events %1$d to %2$d of more than %3$s. Pick a day or an order to see older ones."
 msgstr ""
 
-#: includes/class-pglp-api.php:274
-#: includes/class-pglp-api.php:301
-msgid "LiqPay returned an unreadable response."
-msgstr ""
-
-#. translators: %s: error code returned by LiqPay.
-#: includes/class-pglp-api.php:331
+#. translators: 1: first event on the page, 2: last event on the page, 3: number of events.
+#: src/Admin/LogTab.php:137
 #, php-format
-msgid "LiqPay refused the request (%s)."
+msgid "Events %1$d to %2$d of %3$s"
 msgstr ""
 
-#: includes/class-pglp-api.php:334
-msgid "LiqPay refused the request."
+#: src/Admin/LogTab.php:143
+msgid "Newer"
 msgstr ""
 
-#: includes/class-pglp-blocks.php:95
-#: includes/class-pglp-gateway.php:121
-msgid "Test mode is on. No money will be taken."
+#: src/Admin/LogTab.php:146
+msgid "Older"
 msgstr ""
 
-#. translators: %s: short explanation of the mismatch.
-#: includes/class-pglp-callback.php:186
+#: src/Admin/NoticesPanel.php:80
+msgid "WordPress notices"
+msgstr ""
+
+#: src/Admin/NoticesPanel.php:97
+msgid "Messages from WordPress and other plugins. They are kept here so they do not cover the page."
+msgstr ""
+
+#: src/Admin/OrderPaymentBox.php:76
+msgid "Paid twice"
+msgstr ""
+
+#: src/Admin/OrderPaymentBox.php:86
+msgid "Refund unclear"
+msgstr ""
+
+#: src/Admin/OrderPaymentBox.php:115
+msgid "Check status in LiqPay"
+msgstr ""
+
+#: src/Admin/OrderPaymentBox.php:115
+msgid "Check status now"
+msgstr ""
+
+#: src/Admin/OrderPaymentBox.php:123
+msgid "The order is paid automatically when LiqPay confirms it."
+msgstr ""
+
+#. translators: %s: time span such as 2 mins ago.
+#: src/Admin/OrderPaymentBox.php:126
 #, php-format
-msgid "A LiqPay notification for this order was rejected: %s"
+msgid "Status from LiqPay %s"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:42
-#: includes/class-pglp-gateway-settings.php:128
-msgid "Availability"
+#. translators: 1: refund amount with currency, 2: user name.
+#: src/Admin/OrderPaymentBox.php:143
+#, php-format
+msgid "LiqPay: the unanswered refund request for %1$s was checked in the LiqPay account by %2$s. New refunds are allowed again."
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:43
-msgid "Name and description"
+#. translators: %s: user name.
+#: src/Admin/OrderPaymentBox.php:162
+#, php-format
+msgid "LiqPay: %s marked the payment issue as resolved."
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:44
-msgid "What the customer sees when choosing how to pay."
+#. translators: 1: amount with currency, 2: date and time.
+#: src/Admin/OrderPaymentBox.php:190
+#, php-format
+msgid "Payment of %1$s on %2$s."
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:50
-msgid "API keys"
+#: src/Admin/OrderPaymentBox.php:198
+msgid "Mark as resolved"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:51
-msgid "Live and test, mode"
+#. translators: 1: refund amount with currency, 2: date and time.
+#: src/Admin/OrderPaymentBox.php:217
+#, php-format
+msgid "The refund request for %1$s got no answer from LiqPay on %2$s. It may have gone through."
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:52
-msgid "Both key pairs are issued in your LiqPay merchant account. Test keys always begin with sandbox_."
+#: src/Admin/OrderPaymentBox.php:223
+msgid "Find the payment in the LiqPay account. New refunds stay blocked until you confirm."
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:58
-msgid "Payment"
+#: src/Admin/OrderPaymentBox.php:224
+msgid "I checked it in LiqPay"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:59
-msgid "How the payment is created"
+#: src/Admin/OrderPaymentBox.php:238
+msgid "Refunds"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:60
-msgid "What LiqPay is asked to do and what the customer sees on its page."
+#: src/Admin/OrderPaymentBox.php:246
+msgid "LiqPay pays it out from the next payments."
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:66
-msgid "Order statuses"
+#. translators: %s: LiqPay status.
+#: src/Admin/OrderPaymentBox.php:248
+#, php-format
+msgid "LiqPay status %s."
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:67
-msgid "What to set and when"
+#: src/Admin/OrderPaymentBox.php:283
+msgid "First payment"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:68
-msgid "Override these only if your workflow needs something other than the WooCommerce defaults."
+#: src/Admin/OrderPaymentBox.php:283
+msgid "Payment ID"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:74
-msgid "Appearance"
+#: src/Admin/OrderPaymentBox.php:284
+msgid "Second payment"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:75
-msgid "Icon at checkout"
+#: src/Admin/OrderPaymentBox.php:285
+msgid "Attempt"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:76
-msgid "The plugin ships neutral marks. To display the LiqPay logo, download it from the LiqPay brand book, upload it to your media library and point the icon setting at it."
+#: src/Admin/OrderPaymentBox.php:286
+msgid "All attempts"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:82
-msgid "Advanced"
+#: src/Admin/OrderPaymentBox.php:291
+msgid "Last status"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:83
-msgid "Notifications, recovery, log"
+#: src/Admin/OrderPaymentBox.php:291
+msgid "No payment yet"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:84
-msgid "Nothing here needs changing on a normal shop."
+#: src/Admin/OrderPaymentBox.php:292
+msgid "Next check"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:129
-msgid "Offer LiqPay at checkout"
+#: src/Admin/OrderPaymentBox.php:295
+msgid "Method"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:134
-msgid "Title"
+#: src/Admin/OrderPaymentBox.php:297
+msgid "Bank"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:136
-msgid "Card, Apple Pay, Google Pay"
+#: src/Admin/OrderPaymentBox.php:298
+msgid "Commission"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:137
-msgid "The name customers see at checkout."
+#. translators: %s: date and time.
+#: src/Admin/OrderPaymentBox.php:313
+#, php-format
+msgid "Sent to LiqPay %s"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:144
-msgid "Description"
+#: src/Admin/OrderPaymentBox.php:325
+msgid "running now"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:146
-msgid "You will be redirected to the secure LiqPay page to complete the payment."
+#. translators: %s: time span such as 8 mins.
+#: src/Admin/OrderPaymentBox.php:329
+#, php-format
+msgid "in %s"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:163
-msgid "Public key"
+#: src/Admin/OrderPaymentBox.php:354
+msgid "You are not allowed to change this order."
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:166
-msgid "Identifies your shop. Safe to be visible."
+#: src/Admin/OrdersFilter.php:47
+msgid "Only LiqPay orders that need attention are shown."
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:169
-msgid "Private key"
+#: src/Admin/OrdersFilter.php:48
+msgid "Only orders paid with LiqPay are shown."
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:172
-msgid "Signs every request and verifies every notification. Never share it."
+#: src/Admin/OrdersFilter.php:55
+msgid "Show all orders"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:175
-#: includes/class-pglp-gateway.php:400
+#: src/Admin/OverviewTab.php:50
+#: src/Infrastructure/WooCommerce/Gateway.php:165
+#: src/Infrastructure/WooCommerce/Gateway.php:170
+#: templates/checkout/method.php:31
+#: assets/dist/checkout-block.js:1
+#: assets/src/checkout-block.js:150
 msgid "Test mode"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:176
-msgid "Use the sandbox keys instead of the live ones"
+#: src/Admin/OverviewTab.php:51
+#: src/Admin/OverviewTab.php:152
+msgid "Live mode"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:181
-msgid "Test public key"
+#: src/Admin/OverviewTab.php:54
+msgid "No keys"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:189
-msgid "Test private key"
+#: src/Admin/OverviewTab.php:55
+msgid "Keys not checked"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:197
-msgid "Restrict test mode"
+#: src/Admin/OverviewTab.php:56
+msgid "Connected"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:198
-msgid "Hide the method from everyone except shop managers while test mode is on"
+#: src/Admin/OverviewTab.php:57
+msgid "Keys rejected"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:201
-msgid "Lets you test on a live shop without customers seeing the method."
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:216
-msgid "Methods on the LiqPay page"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:221
-msgid "This method will be available in a future update."
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:222
-msgid "Leave empty to use the selection configured in your LiqPay account. A method still has to be enabled on the LiqPay side before it appears."
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:225
-msgid "Payment page language"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:229
-msgid "Follow the language of the order"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:230
-msgid "Ukrainian"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:231
-msgid "English"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:233
-msgid "LiqPay renders its page in Ukrainian or English only."
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:236
-msgid "Payment purpose"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:239
-msgid "Payment for order {order_number}"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:240
-msgid "Shown to the customer on the LiqPay page and printed on the card statement, so it follows the language of the order. Placeholders: {order_number}, {order_id}, {site_title}, {billing_first_name}, {billing_last_name}, {billing_email}, {total}, {currency}."
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:247
-msgid "Payment link lifetime"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:254
-msgid "Minutes before an unpaid link stops working. Zero leaves it open."
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:257
-msgid "Billing details"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:258
-msgid "Send the billing name and address with the payment"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:261
-msgid "LiqPay uses these for fraud scoring."
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:264
-msgid "Order contents"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:265
-msgid "Send the product names and the order link with the payment"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:270
-msgid "Payment reference prefix"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:273
-msgid "Useful when several shops share one LiqPay account. Changing it does not affect existing orders."
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:285
-msgid "Leave it to WooCommerce"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:289
-msgid "After a successful payment"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:293
-msgid "WooCommerce normally picks processing, or completed for downloadable orders."
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:296
-msgid "While an amount is blocked"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:300
-msgid "LiqPay reports this state only when it blocked the amount instead of charging it."
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:303
-msgid "While LiqPay verifies the payment"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:307
-msgid "Applies to the wait_secure and wait_accept states."
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:320
-msgid "Checkout icon"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:324
-msgid "Card mark"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:325
-msgid "My own image"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:326
-msgid "No icon"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:330
-msgid "Icon URL"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:333
-msgid "Full address of the image to show next to the payment method title."
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:338
-msgid "Icon height"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:346
-msgid "Height in pixels."
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:362
-msgid "Sent with every payment, so there is nothing to configure in LiqPay. Shown here for troubleshooting."
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:366
-msgid "Ask LiqPay about unfinished orders once an hour"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:369
-msgid "Catches payments whose notification never reached your site."
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:372
-msgid "How far back to look"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:380
-msgid "Hours. Orders older than this are left alone."
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:385
-msgid "LiqPay receipt"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:386
-msgid "Ask LiqPay to email its own payment receipt to the customer"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:391
-msgid "Logging"
-msgstr ""
-
-#: includes/class-pglp-gateway-settings.php:392
-msgid "Record requests and notifications in the WooCommerce log"
-msgstr ""
-
-#. translators: %s: link to the WooCommerce log screen.
-#: includes/class-pglp-gateway-settings.php:397
+#. translators: %s: time span such as 12 mins ago.
+#: src/Admin/OverviewTab.php:63
 #, php-format
-msgid "Errors are always recorded. Everything else only while this is on. %s"
+msgid "Last callback %s"
 msgstr ""
 
-#: includes/class-pglp-gateway-settings.php:398
-#: includes/class-pglp-gateway.php:378
-msgid "View logs"
+#: src/Admin/OverviewTab.php:64
+#: src/Admin/OverviewTab.php:163
+msgid "No callbacks yet"
 msgstr ""
 
-#: includes/class-pglp-gateway.php:22
-msgid "Accept card, Apple Pay, Google Pay and Privat24 payments through LiqPay."
+#: src/Admin/OverviewTab.php:100
+msgid "Help"
 msgstr ""
 
-#: includes/class-pglp-gateway.php:152
-msgid "Waiting for the customer to pay at LiqPay."
+#: src/Admin/OverviewTab.php:101
+msgid "Setup steps, test cards and answers to common questions are on the plugin page at wordpress.org."
 msgstr ""
 
-#: includes/class-pglp-gateway.php:189
-msgid "LiqPay is not configured, so this order cannot be paid right now."
+#: src/Admin/OverviewTab.php:102
+msgid "Open the guide"
 msgstr ""
 
-#: includes/class-pglp-gateway.php:225
-msgid "Taking you to LiqPay"
+#: src/Admin/OverviewTab.php:120
+msgid "Connection"
 msgstr ""
 
-#: includes/class-pglp-gateway.php:226
-msgid "If nothing happens in a few seconds, use the button below."
+#: src/Admin/OverviewTab.php:124
+msgid "The keys have not been checked yet."
 msgstr ""
 
-#: includes/class-pglp-gateway.php:232
-msgid "Pay now"
-msgstr ""
-
-#: includes/class-pglp-gateway.php:233
-msgid "Cancel"
-msgstr ""
-
-#: includes/class-pglp-gateway.php:252
-msgid "Order not found."
-msgstr ""
-
-#: includes/class-pglp-gateway.php:258
-msgid "The refund amount must be above zero."
-msgstr ""
-
-#. translators: %s: refunded amount with currency.
-#: includes/class-pglp-gateway.php:276
-#: includes/class-pglp-order-handler.php:674
+#. translators: %s: time span such as 2 mins ago.
+#: src/Admin/OverviewTab.php:126
 #, php-format
-msgid "LiqPay refunded %s."
+msgid "Keys checked %s."
 msgstr ""
 
-#. translators: %s: reason entered by the shop manager.
-#: includes/class-pglp-gateway.php:283
+#: src/Admin/OverviewTab.php:135
+msgid "LiqPay is off at checkout"
+msgstr ""
+
+#: src/Admin/OverviewTab.php:135
+msgid "Customers do not see the method until it is turned on."
+msgstr ""
+
+#: src/Admin/OverviewTab.php:135
+msgid "Turn on"
+msgstr ""
+
+#. translators: 1: store currency, 2: list of supported currencies.
+#: src/Admin/OverviewTab.php:138
+msgid "The store currency is not supported"
+msgstr ""
+
+#. translators: 1: store currency, 2: list of supported currencies.
+#: src/Admin/OverviewTab.php:138
 #, php-format
-msgid "Reason: %s"
+msgid "The store sells in %1$s, LiqPay takes %2$s."
 msgstr ""
 
-#: includes/class-pglp-gateway.php:291
-msgid "The amount will be taken from an upcoming settlement."
+#: src/Admin/OverviewTab.php:144
+msgid "Test mode is on"
 msgstr ""
 
-#: includes/class-pglp-gateway.php:346
-msgid "Card, Apple Pay, Google Pay, Privat24"
+#: src/Admin/OverviewTab.php:146
+msgid "Customers pay with test cards and no money is taken. Only shop managers see the method at checkout."
 msgstr ""
 
-#: includes/class-pglp-gateway.php:376
-msgid "Changes apply as soon as they are saved."
+#: src/Admin/OverviewTab.php:147
+msgid "Customers pay with test cards and no money is taken. Everyone sees the method at checkout."
 msgstr ""
 
-#: includes/class-pglp-gateway.php:379
-msgid "Save changes"
+#: src/Admin/OverviewTab.php:149
+msgid "Go live"
 msgstr ""
 
-#: includes/class-pglp-gateway.php:408
-msgid "Add your API keys to start"
+#. translators: %s: time span such as 12 mins ago.
+#: src/Admin/OverviewTab.php:162
+msgid "Callbacks arrive"
 msgstr ""
 
-#: includes/class-pglp-gateway.php:409
-msgid "The method stays hidden at checkout until both keys are in place."
-msgstr ""
-
-#: includes/class-pglp-gateway.php:418
-msgid "Keys are in place, the method is switched off"
-msgstr ""
-
-#: includes/class-pglp-gateway.php:419
-msgid "Turn on Availability below to offer LiqPay at checkout."
-msgstr ""
-
-#. translators: %s: human readable time difference, for example "12 minutes".
-#: includes/class-pglp-gateway.php:429
+#. translators: %s: time span such as 12 mins ago.
+#: src/Admin/OverviewTab.php:162
 #, php-format
-msgid "Last notification from LiqPay %s ago."
+msgid "The last one came %s."
 msgstr ""
 
-#: includes/class-pglp-gateway.php:432
-msgid "No notification has arrived from LiqPay yet."
+#: src/Admin/OverviewTab.php:163
+msgid "They come after the first payment. Until then the status checks below keep orders up to date."
 msgstr ""
 
-#: includes/class-pglp-gateway.php:444
-msgid "Ready to take payments"
+#: src/Admin/OverviewTab.php:168
+msgid "Callback address"
 msgstr ""
 
-#: includes/class-pglp-gateway.php:470
-msgid "Test connection"
+#: src/Admin/OverviewTab.php:169
+msgid "The plugin sends it with every payment, there is nothing to set in the LiqPay account."
 msgstr ""
 
-#: includes/class-pglp-order-handler.php:327
-msgid "the notification did not say which currency was paid."
+#: src/Admin/OverviewTab.php:172
+msgid "Copy"
 msgstr ""
 
-#: includes/class-pglp-order-handler.php:331
-msgid "the currency does not match the order."
+#: src/Admin/OverviewTab.php:191
+msgid "Live keys are not set"
 msgstr ""
 
-#: includes/class-pglp-order-handler.php:335
-msgid "the notification did not say how much was paid."
+#: src/Admin/OverviewTab.php:191
+msgid "Sandbox keys are not set"
 msgstr ""
 
-#: includes/class-pglp-order-handler.php:340
-msgid "the amount is lower than the order total."
+#: src/Admin/OverviewTab.php:192
+#: src/Infrastructure/WooCommerce/Gateway.php:160
+msgid "Both keys are in the LiqPay account, store settings, API section."
 msgstr ""
 
-#. translators: %s: short explanation of why the confirmation was refused.
-#: includes/class-pglp-order-handler.php:405
+#: src/Admin/OverviewTab.php:199
+msgid "private key from wp-config.php"
+msgstr ""
+
+#: src/Admin/OverviewTab.php:200
+msgid "private key from the server environment"
+msgstr ""
+
+#: src/Admin/OverviewTab.php:201
+msgid "private key saved encrypted"
+msgstr ""
+
+#. translators: 1: shortened public key, 2: where the private key comes from.
+#: src/Admin/OverviewTab.php:204
 #, php-format
-msgid "A LiqPay payment confirmation for this order was refused: %s"
+msgid "Public key %1$s, %2$s."
 msgstr ""
 
-#: includes/class-pglp-order-handler.php:463
-msgid "LiqPay has reserved the funds against a refund request."
+#: src/Admin/OverviewTab.php:207
+msgid "Live keys are not checked"
 msgstr ""
 
-#: includes/class-pglp-order-handler.php:506
-msgid "LiqPay confirmed the payment."
+#: src/Admin/OverviewTab.php:207
+msgid "Sandbox keys are not checked"
 msgstr ""
 
-#: includes/class-pglp-order-handler.php:543
-msgid "LiqPay reported a card block for an order that is already paid. No change was made."
+#: src/Admin/OverviewTab.php:207
+msgid "Press Check connection at the top."
 msgstr ""
 
-#: includes/class-pglp-order-handler.php:554
-msgid "LiqPay blocked the amount on the card. Capture or release it in your LiqPay account."
+#: src/Admin/OverviewTab.php:213
+msgid "Live keys work"
 msgstr ""
 
-#: includes/class-pglp-order-handler.php:594
-msgid "LiqPay reported a failure for an order that is already paid. No change was made."
+#: src/Admin/OverviewTab.php:213
+msgid "Sandbox keys work"
 msgstr ""
 
-#: includes/class-pglp-order-handler.php:600
-msgid "LiqPay declined the payment."
+#: src/Admin/OverviewTab.php:218
+msgid "Live keys do not work"
 msgstr ""
 
-#: includes/class-pglp-order-handler.php:632
-msgid "LiqPay reported a refund without an amount. Check the payment in your LiqPay account and record the refund by hand."
+#: src/Admin/OverviewTab.php:218
+msgid "Sandbox keys do not work"
 msgstr ""
 
-#: includes/class-pglp-order-handler.php:649
-msgid "LiqPay reported a refund that is already recorded on this order, so nothing was changed."
+#: src/Admin/OverviewTab.php:231
+msgid "Status checks are late"
 msgstr ""
 
-#: includes/class-pglp-order-handler.php:659
-msgid "Refunded in LiqPay."
+#: src/Admin/OverviewTab.php:231
+msgid "Scheduled tasks do not run on time, so unpaid orders are checked late. The Diagnostics tab says how to fix it."
 msgstr ""
 
-#: includes/class-pglp-order-handler.php:664
-msgid "LiqPay reported a refund but WooCommerce could not record it."
+#: src/Admin/OverviewTab.php:231
+#: src/Admin/SettingsPage.php:114
+msgid "Diagnostics"
 msgstr ""
 
-#. translators: %s: LiqPay payment status.
-#: includes/class-pglp-order-handler.php:693
+#: src/Admin/OverviewTab.php:243
+msgid "Status checks run"
+msgstr ""
+
+#: src/Admin/OverviewTab.php:245
+msgid "No unpaid orders wait for a check."
+msgstr ""
+
+#. translators: 1: number of orders, 2: time span such as 8 mins.
+#: src/Admin/OverviewTab.php:248
 #, php-format
-msgid "Status: %s."
+msgid "%1$d order waits for a check, the next one in %2$s."
+msgid_plural "%1$d orders wait for a check, the next one in %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/OverviewTab.php:250
+msgid "a minute"
 msgstr ""
 
-#. translators: %s: identifier of the payment inside LiqPay.
-#: includes/class-pglp-order-handler.php:701
-#, php-format
-msgid "LiqPay reference: %s."
+#: src/Admin/OverviewTab.php:263
+msgid "Recent LiqPay orders"
 msgstr ""
 
-#. translators: %s: payment method used by the customer.
-#: includes/class-pglp-order-handler.php:709
-#, php-format
-msgid "Method: %s."
+#: src/Admin/OverviewTab.php:264
+msgid "The last 5 orders paid or started with LiqPay."
 msgstr ""
 
-#. translators: %s: masked card number.
-#: includes/class-pglp-order-handler.php:717
-#, php-format
-msgid "Card: %s."
+#: src/Admin/OverviewTab.php:266
+msgid "All LiqPay orders"
 msgstr ""
 
-#: includes/class-pglp-plugin.php:123
-msgid "Settings"
+#: src/Admin/OverviewTab.php:269
+msgid "No orders with LiqPay yet."
 msgstr ""
 
-#: includes/class-pglp-plugin.php:155
-msgid "VitaliiHura Checkout for LiqPay requires WooCommerce to be installed and active."
+#: src/Admin/OverviewTab.php:275
+msgid "Date"
 msgstr ""
 
-#: includes/class-pglp-privacy.php:35
-msgid "This wording covers what LiqPay receives and what stays on the order. Adjust it to how long your shop keeps orders."
+#: src/Admin/OverviewTab.php:276
+msgid "Total"
 msgstr ""
 
-#: includes/class-pglp-privacy.php:37
-msgid "When a customer pays with LiqPay, we send the payment service the order reference, the amount, the currency, the payment purpose and the addresses it should return the customer to. If the matching settings are enabled, we also send the billing name and address and the names of the products ordered."
+#: src/Admin/OverviewTab.php:277
+msgid "LiqPay"
 msgstr ""
 
-#: includes/class-pglp-privacy.php:39
-msgid "LiqPay sends back, and we keep on the order, the payment status and identifiers, the method used, a masked card number, the card brand and issuing bank, the acquirer identifier, the authorisation code and the commission. Card numbers, expiry dates and security codes are entered on the LiqPay page and never reach this site."
+#: src/Admin/OverviewTab.php:321
+msgid "A refund request got no answer. Check it in the LiqPay account."
 msgstr ""
 
-#: includes/class-pglp-privacy.php:41
-msgid "This data is kept with the order for as long as the shop keeps its orders, because it is part of the payment record."
+#: src/Admin/OverviewTab.php:327
+msgid "Needs attention"
+msgstr ""
+
+#: src/Admin/OverviewTab.php:332
+msgid "Orders the plugin could not settle on its own."
+msgstr ""
+
+#: src/Admin/OverviewTab.php:335
+msgid "Nothing needs attention"
+msgstr ""
+
+#: src/Admin/OverviewTab.php:338
+msgid "Orders that need attention"
 msgstr ""
 
 #. translators: %s: order number.
-#: includes/class-pglp-request-builder.php:144
+#: src/Admin/OverviewTab.php:345
+#, php-format
+msgid "Order #%s"
+msgstr ""
+
+#. translators: 1: number of orders shown, 2: number of all such orders.
+#: src/Admin/OverviewTab.php:357
+#, php-format
+msgid "%1$d of %2$s shown."
+msgstr ""
+
+#: src/Admin/OverviewTab.php:360
+msgid "Open them in the orders list"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:51
+#: src/Admin/SettingsPage.php:131
+msgid "LiqPay payments"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:87
+#: src/Admin/SettingsPage.php:113
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:108
+msgid "You are not allowed to open this page."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:112
+msgid "Overview"
+msgstr ""
+
+#. translators: %s: plugin version.
+#: src/Admin/SettingsPage.php:128
+#, php-format
+msgid "version %s"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:134
+#: src/Kernel/Health/SiteHealth.php:129
+msgid "Safe mode"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:142
+msgid "LiqPay orders"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:148
+msgid "Check connection"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:154
+msgid "LiqPay sections"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:187
+msgid "Saved."
+msgstr ""
+
+#: src/Api/OrderStatusController.php:45
+msgid "No LiqPay order with this ID."
+msgstr ""
+
+#: src/Api/OrderStatusController.php:53
+msgid "Could not get the status from LiqPay. Try again later."
+msgstr ""
+
+#: src/Api/OrderStatusController.php:55
+msgid "LiqPay answered, but the order could not be updated. Details are in the plugin log."
+msgstr ""
+
+#: src/Api/OrderStatusController.php:57
+msgid "The order is being updated right now. Try again in a few seconds."
+msgstr ""
+
+#: src/Api/OrderStatusController.php:67
+msgid "LiqPay has no payment for the current attempt yet."
+msgstr ""
+
+#. translators: %s: LiqPay status.
+#: src/Api/OrderStatusController.php:69
+#, php-format
+msgid "LiqPay status: %s."
+msgstr ""
+
+#: src/Api/StatusController.php:54
+msgid "The status could not be read."
+msgstr ""
+
+#: src/Frontend/PaymentForm.php:56
+msgid "The payment settings of the store have changed. Please start the payment again."
+msgstr ""
+
+#: src/Frontend/PaymentForm.php:95
+#: src/Infrastructure/WooCommerce/Gateway.php:265
+#: src/Infrastructure/WooCommerce/Gateway.php:292
+msgid "LiqPay is not available right now. Please choose another payment method."
+msgstr ""
+
+#: src/Frontend/PaymentForm.php:97
+msgid "Back to payment options"
+msgstr ""
+
+#: src/Frontend/ReturnPage.php:80
+msgid "Payment in progress"
+msgstr ""
+
+#: src/Frontend/ReturnPage.php:85
+#: templates/order-received/pending.php:18
+msgid "LiqPay is still processing the payment. This usually takes under a minute. You will get an email once the payment is confirmed, or refresh this page a little later."
+msgstr ""
+
+#. translators: 1: site name, 2: order number.
+#: src/Infrastructure/Order/AdminNotifier.php:42
+#, php-format
+msgid "[%1$s] Order %2$s was paid through LiqPay after it was marked paid"
+msgstr ""
+
+#. translators: 1: order number, 2: LiqPay payment ID, 3: order edit link.
+#: src/Infrastructure/Order/AdminNotifier.php:48
+#, php-format
+msgid ""
+"Order %1$s was already marked paid without LiqPay when LiqPay payment %2$s arrived. If the order was paid another way, refund this payment in the LiqPay account or from the order screen.\n"
+"\n"
+"%3$s"
+msgstr ""
+
+#. translators: 1: site name, 2: order number.
+#: src/Infrastructure/Order/AdminNotifier.php:60
+#, php-format
+msgid "[%1$s] Order %2$s was paid twice through LiqPay"
+msgstr ""
+
+#. translators: 1: order number, 2: first payment ID, 3: second payment ID, 4: order edit link.
+#: src/Infrastructure/Order/AdminNotifier.php:67
+#, php-format
+msgid ""
+"Order %1$s already had LiqPay payment %2$s when payment %3$s arrived. One of them has to be refunded in the LiqPay account or from the order screen.\n"
+"\n"
+"%4$s"
+msgstr ""
+
+#. translators: 1: LiqPay status, 2: payment reference sent to LiqPay.
+#: src/Infrastructure/Order/PaymentApplier.php:81
+#, php-format
+msgid "LiqPay: status %1$s for payment %2$s."
+msgstr ""
+
+#. translators: %d: LiqPay payment ID.
+#: src/Infrastructure/Order/PaymentApplier.php:89
+#, php-format
+msgid "Payment ID %d."
+msgstr ""
+
+#. translators: 1: amount, 2: currency code.
+#: src/Infrastructure/Order/PaymentApplier.php:94
+#, php-format
+msgid "Amount %1$s %2$s."
+msgstr ""
+
+#. translators: 1: LiqPay error code, 2: LiqPay error text.
+#: src/Infrastructure/Order/PaymentApplier.php:99
+#, php-format
+msgid "Error %1$s: %2$s"
+msgstr ""
+
+#: src/Infrastructure/Order/PaymentApplier.php:103
+msgid "Test payment, no money was taken."
+msgstr ""
+
+#: src/Infrastructure/Order/PaymentApplier.php:118
+msgid "Paid through an earlier payment attempt of this order."
+msgstr ""
+
+#: src/Infrastructure/Order/PaymentApplier.php:122
+msgid "The order is already paid by another payment. One of the two payments has to be refunded."
+msgstr ""
+
+#: src/Infrastructure/Order/PaymentApplier.php:123
+msgid "The order was marked paid without LiqPay, and LiqPay took this payment as well. If the order was paid another way, refund this payment."
+msgstr ""
+
+#: src/Infrastructure/Order/PaymentApplier.php:125
+msgid "A test payment cannot pay an order created in live mode. The order is unchanged."
+msgstr ""
+
+#: src/Infrastructure/Order/PaymentApplier.php:126
+msgid "The store works in live mode now, so a test payment does not pay the order. The order is unchanged."
+msgstr ""
+
+#: src/Infrastructure/Order/PaymentApplier.php:127
+msgid "The order status is unchanged."
+msgstr ""
+
+#: src/Infrastructure/Order/PaymentApplier.php:128
+msgid "LiqPay reports the payment as reversed. Check the refund in the order."
+msgstr ""
+
+#: src/Infrastructure/Order/PaymentApplier.php:129
+msgid "This status is unknown to the plugin, the order is unchanged."
+msgstr ""
+
+#: src/Infrastructure/Order/PaymentApplier.php:131
+msgid "LiqPay holds the payment. The order waits until LiqPay confirms it."
+msgstr ""
+
+#: src/Infrastructure/Order/PaymentPrivacy.php:51
+msgid "Card used with LiqPay"
+msgstr ""
+
+#: src/Infrastructure/Order/Refunder.php:44
+msgid "This order has no LiqPay payment that can be refunded, or the LiqPay keys for its mode are missing."
+msgstr ""
+
+#: src/Infrastructure/Order/Refunder.php:54
+msgid "Enter a refund amount above zero."
+msgstr ""
+
+#: src/Infrastructure/Order/Refunder.php:69
+msgid "The order is being updated by a LiqPay notification. Try the refund again in a few seconds."
+msgstr ""
+
+#. translators: %s: refund amount with currency.
+#: src/Infrastructure/Order/Refunder.php:86
+#, php-format
+msgid "LiqPay: no answer to the refund request for %s. The refund may have gone through. Check it in the LiqPay account, then confirm it in the LiqPay payment box of this order."
+msgstr ""
+
+#: src/Infrastructure/Order/Refunder.php:92
+msgid "LiqPay did not answer the refund request. The refund may have gone through: check the LiqPay account before trying again."
+msgstr ""
+
+#. translators: 1: refund amount with currency, 2: LiqPay status.
+#: src/Infrastructure/Order/Refunder.php:109
+#, php-format
+msgid "LiqPay: refund of %1$s accepted, status %2$s."
+msgstr ""
+
+#: src/Infrastructure/Order/Refunder.php:113
+msgid "LiqPay pays it out from the next incoming payments of the shop, or from the company account if that is set up in the contract."
+msgstr ""
+
+#. translators: %s: refund amount with currency.
+#: src/Infrastructure/Order/Refunder.php:138
+#, php-format
+msgid "An earlier refund request for %s got no answer from LiqPay. Check it in the LiqPay account and confirm it on this order screen before sending a new refund."
+msgstr ""
+
+#: src/Infrastructure/Order/Refunder.php:154
+msgid "LiqPay has not settled this payment yet. A refund becomes possible a few minutes after the payment, try again later."
+msgstr ""
+
+#: src/Infrastructure/Order/Refunder.php:158
+msgid "LiqPay refused the refund: the amount is more than what is left of the payment."
+msgstr ""
+
+#. translators: 1: LiqPay error text, 2: LiqPay error code.
+#: src/Infrastructure/Order/Refunder.php:163
+#, php-format
+msgid "LiqPay refused the refund: %1$s (%2$s)."
+msgstr ""
+
+#: src/Infrastructure/Order/Refunder.php:164
+msgid "no reason given"
+msgstr ""
+
+#. translators: %s: order number.
+#: src/Infrastructure/WooCommerce/CheckoutBuilder.php:102
 #, php-format
 msgid "Payment for order %s"
 msgstr ""
 
-#: includes/class-pglp-statuses.php:92
-msgid "Waiting for 3-D Secure confirmation"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:93
-msgid "Waiting for captcha confirmation"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:94
-msgid "Waiting for cash payment at a self-service terminal"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:95
-msgid "Waiting for card CVV confirmation"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:96
-msgid "Payment failed because the data was rejected"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:97
-msgid "Payment expired"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:98
-msgid "Payment failed"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:99
-msgid "Amount blocked on the card, awaiting capture"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:100
-msgid "Invoice issued, waiting for payment"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:101
-msgid "Waiting for confirmation by phone call"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:102
-msgid "Waiting for confirmation in the wallet"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:103
-msgid "Waiting for the one-time password"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:104
-#: includes/class-pglp-statuses.php:105
-msgid "Waiting for confirmation in Privat24"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:106
-msgid "Waiting for the customer to enter a phone number"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:107
-msgid "Waiting for PIN confirmation"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:108
-msgid "Payment created, waiting for the customer"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:109
-msgid "Payment is being processed"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:110
-msgid "Payment refunded"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:111
-msgid "Test payment completed"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:112
-msgid "Waiting for confirmation in the mobile app"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:113
-msgid "Subscription created"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:114
-msgid "Payment successful"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:115
-msgid "Payment unsuccessful, the customer can try again"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:116
-msgid "Subscription cancelled"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:117
-msgid "Money withdrawn, waiting for the shop to be verified by LiqPay"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:118
-msgid "Waiting for the recipient to choose a payout method"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:119
-msgid "Payment successful, awaiting the daily settlement"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:120
-msgid "Protected payment charged, waiting for delivery confirmation"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:121
-msgid "Waiting for the customer to scan the QR code"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:122
-msgid "Funds reserved against a refund request"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:123
-msgid "Payment is being verified by LiqPay"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:124
-msgid "Waiting for confirmation in Privat24 or SENDER"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:138
-msgid "Paid"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:139
-msgid "Blocked"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:140
-msgid "Being verified"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:141
-msgid "Reserved"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:142
-msgid "Waiting"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:143
-msgid "Declined"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:159
-msgid "Bank card"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:160
-msgid "Apple Pay"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:161
-msgid "Google Pay"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:162
-msgid "Privat24"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:163
-msgid "Instalments"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:164
-msgid "Payment in parts"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:165
-msgid "QR code"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:166
-msgid "Cash at a self-service terminal"
-msgstr ""
-
-#: includes/class-pglp-statuses.php:167
-msgid "Invoice by email"
-msgstr ""
-
-#: includes/ui/class-pglp-ui.php:44
-msgid "less than a minute"
-msgstr ""
-
-#. translators: %s: number of minutes.
-#: includes/ui/class-pglp-ui.php:51
+#. translators: %s: link to the plugin page with the settings, diagnostics and the log.
+#: src/Infrastructure/WooCommerce/Gateway.php:58
 #, php-format
-msgid "%s minute"
-msgid_plural "%s minutes"
+msgid "Customers pay on the LiqPay page with a card, Apple Pay, Google Pay or Privat24. Settings, diagnostics and the log are on the %s page."
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:59
+msgid "WooCommerce > Fluko LiqPay"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:96
+msgid "Enable"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:102
+msgid "Title"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:104
+#: assets/dist/checkout-block.js:1
+#: assets/src/checkout-block.js:17
+msgid "Card, Apple Pay, Google Pay"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:106
+msgid "The payment method name customers see at checkout."
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:109
+msgid "Description"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:111
+msgid "You will pay on the secure LiqPay page and come back to the store."
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:122
+msgid "Appearance"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:126
+msgid "Store theme"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:127
+msgid "Fluko style"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:131
+msgid "Icon"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:136
+msgid "My own image"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:137
+msgid "No icon"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:141
+msgid "Image address"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:146
+msgid "Icon height"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:152
+msgid "Fluko credit"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:153
+msgid "Show a small Fluko payments by Vitalii Hura line with a link to the author's site"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:167
+msgid "Test payments use the sandbox keys and take no money. Test cards are listed in the LiqPay documentation."
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:171
+msgid "Use the sandbox keys"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:176
+msgid "Who sees it"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:177
+msgid "Show the method only to shop managers while test mode is on"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:184
+msgid "Payment"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:188
+msgid "Payment page language"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:192
+msgid "Follow the language of the order"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:193
+msgid "Ukrainian"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:194
+msgid "English"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:196
+msgid "LiqPay shows its page in Ukrainian or English only."
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:199
+msgid "Payment purpose"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:202
+msgid "Payment for order {order_number}"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:203
+msgid "Shown on the LiqPay page and on the card statement, up to 255 characters. Placeholders: {order_number}, {order_id}, {site_title}, {total}, {currency}."
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:214
+msgid "Minutes before an unpaid link stops working. Zero follows the WooCommerce hold stock setting, or leaves the link open if that is off too."
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:217
+msgid "Billing details"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:218
+msgid "Send the billing name and address with the payment"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:224
+msgid "Order contents"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:225
+msgid "Send the product names and the order link with the payment"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:230
+msgid "Payment reference prefix"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:233
+msgid "Latin letters, digits, dash and underscore. When empty, a short code made from the site address is used, so a copy of the shop on another address does not clash with it at LiqPay. Changing it does not affect existing orders."
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:277
+msgid "Could not reach LiqPay. Please try again in a minute."
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:285
+msgid "The payment for this order is still being processed by LiqPay. Please wait a few minutes before paying again."
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:334
+msgid "Order not found."
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:578
+msgid "The payment reference prefix may hold only Latin letters, digits, dash and underscore, up to 32 characters."
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:635
+msgid "The sandbox private key must start with sandbox_. The key was not saved."
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:636
+msgid "A sandbox key cannot be used as a live key. The key was not saved."
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:657
+msgid "Sandbox public key"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:658
+msgid "Sandbox private key"
+msgstr ""
+
+#: src/Infrastructure/WooCommerce/Gateway.php:675
+msgid "Set in wp-config.php or the server environment."
+msgstr ""
+
+#. translators: %s: last four characters of the saved key.
+#: src/Infrastructure/WooCommerce/Gateway.php:681
+#, php-format
+msgid "Saved, ends with %s. Leave empty to keep it."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:87
+msgid "There is no log for this day."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:107
+msgid "Status"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:112
+msgid "Logging and alerts"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:113
+msgid "Errors and warnings are always logged. Debug logging also records successful steps and switches itself off."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:118
+#: src/Kernel/Admin/Diagnostics.php:216
+msgid "Save"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:123
+#: src/Kernel/Admin/Diagnostics.php:225
+#: src/Kernel/Admin/Diagnostics.php:336
+msgid "Recent errors"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:143
+#: src/Kernel/Admin/Diagnostics.php:155
+msgid "Safe mode is on"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:143
+msgid "Set in wp-config.php. Storefront features are off until the constant is removed."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:149
+msgid "Safe mode is off"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:149
+msgid "No repeated errors, every feature runs."
+msgstr ""
+
+#. translators: 1: date and time, 2: where the errors happened
+#: src/Kernel/Admin/Diagnostics.php:160
+#, php-format
+msgid "Since %1$s after repeated errors in %2$s. Storefront features are off."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:169
+msgid "Turn it off"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:179
+#: src/Kernel/Admin/Diagnostics.php:312
+#: src/Kernel/Health/SiteHealth.php:132
+msgid "Debug logging"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:180
+msgid "Errors and warnings are always logged. Debug logging also records successful steps and switches itself off. Keys and card data are never written."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:188
+msgid "Apply"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:199
+msgid "Error digest"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:200
+msgid "One email a day when critical errors happen, nothing on quiet days."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:207
+msgid "Send the digest"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:210
+msgid "Email"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:226
+msgid "Errors and warnings of the plugin itself, the latest first."
+msgstr ""
+
+#. translators: %d: number of entries the list keeps.
+#: src/Kernel/Admin/Diagnostics.php:229
+#, php-format
+msgid "The list keeps the last %d, a repeat raises the count of its entry."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:242
+msgid "Safe mode is on, set in wp-config.php."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:248
+msgid "The plugin runs normally."
+msgstr ""
+
+#. translators: 1: date and time, 2: where the errors happened
+#: src/Kernel/Admin/Diagnostics.php:257
+#, php-format
+msgid "Safe mode is on since %1$s after repeated errors in %2$s. Storefront features are off."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:266
+msgid "Turn safe mode off"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:279
+msgid "Send one email a day when critical errors happen"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:282
+msgid "Send to"
+msgstr ""
+
+#. translators: %s: date and time
+#: src/Kernel/Admin/Diagnostics.php:299
+#: src/Kernel/Health/SiteHealth.php:118
+#, php-format
+msgid "On until %s"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:305
+#: src/Kernel/Health/SiteHealth.php:121
+#: src/Kernel/Health/SiteHealth.php:130
+msgid "Off"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:306
+msgid "On for 1 hour"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:307
+msgid "On for 24 hours"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:308
+msgid "On for 7 days"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:314
+#: src/Kernel/Health/SiteHealth.php:115
+msgid "On, set in wp-config.php"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:331
+msgid "No errors or warnings so far."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:341
+#: src/Kernel/Admin/Diagnostics.php:350
+msgid "Level"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:342
+#: src/Kernel/Admin/Diagnostics.php:351
+msgid "Message"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:343
+#: src/Kernel/Admin/Diagnostics.php:352
+msgid "Times"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:361
+msgid "Clear the list"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:378
+msgid "The log is kept by WooCommerce."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:380
+msgid "Open WooCommerce logs"
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:389
+msgid "The log is empty."
+msgstr ""
+
+#: src/Kernel/Admin/Diagnostics.php:409
+msgid "Download"
+msgstr ""
+
+#. translators: 1: plugin name, 2: technical error message
+#: src/Kernel/BootFailure.php:30
+#, php-format
+msgid "%1$s could not start and is switched off. The rest of the site keeps working. Error: %2$s"
+msgstr ""
+
+#. translators: 1: site name, 2: plugin name
+#: src/Kernel/Health/ErrorDigest.php:79
+#, php-format
+msgid "[%1$s] %2$s reported critical errors"
+msgstr ""
+
+#. translators: 1: plugin name, 2: number of errors, 3: list of errors, 4: link to the diagnostics screen
+#: src/Kernel/Health/ErrorDigest.php:86
+#, php-format
+msgid ""
+"%1$s logged %2$d critical error in the last day.\n"
+"\n"
+"%3$s\n"
+"\n"
+"Details and the log: %4$s"
+msgid_plural ""
+"%1$s logged %2$d critical errors in the last day.\n"
+"\n"
+"%3$s\n"
+"\n"
+"Details and the log: %4$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %s: number of hours.
-#: includes/ui/class-pglp-ui.php:58
+#. translators: 1: plugin name, 2: number of errors, 3: latest error message
+#: src/Kernel/Health/ErrorNotice.php:79
 #, php-format
-msgid "%s hour"
-msgid_plural "%s hours"
+msgid "%1$s logged %2$d error in the last 24 hours. Latest: %3$s"
+msgid_plural "%1$s logged %2$d errors in the last 24 hours. Latest: %3$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %s: number of days.
-#: includes/ui/class-pglp-ui.php:64
+#: src/Kernel/Health/ErrorNotice.php:93
+#: src/Kernel/Health/ErrorNotice.php:126
+#: src/Kernel/Health/SiteHealth.php:98
+msgid "Open diagnostics"
+msgstr ""
+
+#: src/Kernel/Health/ErrorNotice.php:95
+msgid "Dismiss"
+msgstr ""
+
+#. translators: %s: plugin name
+#: src/Kernel/Health/ErrorNotice.php:119
 #, php-format
-msgid "%s day"
-msgid_plural "%s days"
+msgid "%s is in safe mode after repeated errors. Its storefront features are off, the rest of the site works. Check the diagnostics, fix the cause and turn safe mode off."
+msgstr ""
+
+#: src/Kernel/Health/ErrorNotice.php:137
+msgid "Debug logging is on, set in wp-config.php."
+msgstr ""
+
+#. translators: %s: date and time
+#: src/Kernel/Health/ErrorNotice.php:141
+#, php-format
+msgid "Debug logging is on until %s."
+msgstr ""
+
+#. translators: %s: plugin name
+#: src/Kernel/Health/SiteHealth.php:69
+#, php-format
+msgid "%s reports no errors"
+msgstr ""
+
+#. translators: %s: plugin name
+#: src/Kernel/Health/SiteHealth.php:71
+#, php-format
+msgid "%s reported errors in the last 24 hours"
+msgstr ""
+
+#. translators: %s: plugin name
+#: src/Kernel/Health/SiteHealth.php:73
+#, php-format
+msgid "%s reported warnings in the last 24 hours"
+msgstr ""
+
+#: src/Kernel/Health/SiteHealth.php:76
+msgid "The plugin keeps its own log of errors and warnings."
+msgstr ""
+
+#: src/Kernel/Health/SiteHealth.php:79
+msgid "Safe mode is on: storefront features are off until the cause is fixed and safe mode is turned off on the diagnostics screen."
+msgstr ""
+
+#. translators: %s: error message
+#: src/Kernel/Health/SiteHealth.php:85
+#, php-format
+msgid "Latest: %s"
+msgstr ""
+
+#: src/Kernel/Health/SiteHealth.php:127
+msgid "Version"
+msgstr ""
+
+#: src/Kernel/Health/SiteHealth.php:130
+msgid "On"
+msgstr ""
+
+#: src/Kernel/Health/SiteHealth.php:134
+msgid "Log location"
+msgstr ""
+
+#: src/Kernel/Health/SiteHealth.php:135
+msgid "WooCommerce logs"
+msgstr ""
+
+#: src/Kernel/Health/SiteHealth.php:139
+msgid "Errors in the last 24 hours"
+msgstr ""
+
+#: src/Kernel/Health/SiteHealth.php:143
+msgid "Latest warning or error"
+msgstr ""
+
+#: src/Kernel/Health/SiteHealth.php:144
+msgid "None"
+msgstr ""
+
+#. translators: %d: number of days.
+#: src/Kernel/Privacy.php:46
+#, php-format
+msgid "The plugin keeps a technical log of errors and warnings so the store staff can fix problems. The log holds order and payment IDs, statuses and error codes. It does not hold names, email addresses, phone numbers, postal addresses, card numbers or API keys. Log entries are deleted after %d day."
+msgid_plural "The plugin keeps a technical log of errors and warnings so the store staff can fix problems. The log holds order and payment IDs, statuses and error codes. It does not hold names, email addresses, phone numbers, postal addresses, card numbers or API keys. Log entries are deleted after %d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/ui/class-pglp-ui.php:168
-msgid "Settings sections"
+#. translators: %s: list of user roles.
+#: src/Kernel/Privacy.php:61
+#, php-format
+msgid "Only users with these roles can read the logs: %s."
 msgstr ""
 
-#: includes/ui/class-pglp-ui.php:391
-msgid "Copy"
+#: src/Requirements.php:78
+msgid "Plugin cannot be activated"
 msgstr ""
 
-#: includes/ui/class-pglp-ui.php:447
-msgid "Value language"
+#. translators: 1: plugin name, 2: comma separated list of requirements
+#: src/Requirements.php:104
+#, php-format
+msgid "%1$s is not running. It needs %2$s."
+msgstr ""
+
+#. translators: %d: number of days.
+#: src/Services.php:45
+#, php-format
+msgid "Callbacks, status checks and refunds are kept in a separate payment event log with order and payment IDs and LiqPay statuses. Its entries are deleted after %d day."
+msgid_plural "Callbacks, status checks and refunds are kept in a separate payment event log with order and payment IDs and LiqPay statuses. Its entries are deleted after %d days."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Services.php:53
+msgid "When a customer pays with LiqPay, the order number, amount, currency, payment purpose and the store addresses for the return and the payment notification are sent to LiqPay, a service of JSC CB PrivatBank. The billing name and address and the product names are sent only if the store turns this on in the plugin settings. Card details are entered on the LiqPay page; the store does not receive them."
+msgstr ""
+
+#: src/Services.php:54
+msgid "The order keeps the LiqPay payment ID, the payment status, the masked card number and the issuing bank. The masked card and the bank are included in the personal data export of the order and are removed when the order personal data is erased."
+msgstr ""
+
+#: templates/checkout/method.php:32
+#: assets/dist/checkout-block.js:1
+#: assets/src/checkout-block.js:153
+msgid "No money is taken."
+msgstr ""
+
+#. translators: %s: the author's name, linked to the author's site.
+#: templates/checkout/method.php:34
+#: assets/dist/checkout-block.js:1
+#: assets/src/checkout-block.js:24
+#, php-format,js-format
+msgid "Fluko payments by %s"
+msgstr ""
+
+#: templates/order-pay/redirect.php:23
+msgid "Taking you to the LiqPay payment page..."
+msgstr ""
+
+#: templates/order-pay/redirect.php:24
+msgid "Go to payment"
+msgstr ""
+
+#: assets/dist/storefront.js:1
+#: assets/src/storefront.js:25
+msgid "Close the notice"
 msgstr ""

@@ -1,0 +1,28 @@
+// Styles of this plugin only. Shared Fluko components come from
+// fluko-admin-ui.css, which loads first as a dependency, see
+// styles/_admin-ui.scss.
+
+// Texts for the other site languages, folded under their field.
+.fluko-admin .fluko-langs {
+    max-width: 520px;
+    border: 1px solid var(--fluko-admin-line);
+    border-radius: var(--fluko-admin-radius-tile);
+}
+
+.fluko-admin .fluko-langs__summary {
+    padding: 8px 12px;
+    color: var(--fluko-admin-text-muted);
+    font-size: var(--fluko-admin-font-size-sm);
+    cursor: pointer;
+}
+
+.fluko-admin .fluko-langs__summary:focus-visible {
+    outline: 2px solid currentcolor;
+    outline-offset: 2px;
+}
+
+.fluko-admin .fluko-langs__fields {
+    display: grid;
+    gap: 12px;
+    padding: 4px 12px 12px;
+}

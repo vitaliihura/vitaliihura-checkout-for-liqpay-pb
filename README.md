@@ -1,62 +1,62 @@
-# VitaliiHura Checkout for LiqPay
+# Fluko Payments with LiqPay for WooCommerce
 
-Accept card, Apple Pay, Google Pay and Privat24 payments in WooCommerce through
-[LiqPay](https://www.liqpay.ua/), the payment service operated by PrivatBank.
+Take card, Apple Pay, Google Pay and Privat24 payments in WooCommerce through
+[LiqPay](https://www.liqpay.ua/), the payment service of PrivatBank.
 
 On the WordPress plugin directory:
 [wordpress.org/plugins/vitaliihura-checkout-for-liqpay](https://wordpress.org/plugins/vitaliihura-checkout-for-liqpay/)
 
-This plugin is not affiliated with, endorsed by or built by LiqPay or PrivatBank.
+This plugin is free and independent. It is not made or supported by LiqPay or
+PrivatBank.
 
 ## What it does
 
-Customers are handed to the LiqPay page and pay there with whatever the merchant account
-offers. The plugin verifies the notification LiqPay sends back, updates the order and records
-the transaction details a shop needs for accounting and support.
+The customer pays on the secure LiqPay page and comes back to the store. The
+order is marked as paid on its own.
 
-- Card, Apple Pay, Google Pay and Privat24, chosen per shop or left to the LiqPay account.
-- Refunds from the order screen, in full or in part. A refund made inside LiqPay is picked up.
-- Notifications verified against the private key, deduplicated and applied under a per-order
-  database lock, so two arriving at once cannot both change the same order.
-- A confirmation is refused unless it names the currency and an amount that covers the order,
-  and a test payment can never settle a live order.
-- If a notification never arrives, the shop asks LiqPay itself when the customer returns, and
-  again on an hourly sweep.
-- Works with High-Performance Order Storage and with both the block and the classic checkout.
-- Payment purpose and the method title in every language the site runs, resolved from the
-  language of the order rather than of whoever is looking at it.
+- Works with the block checkout, the classic checkout and the order pay page.
+- Marks an order as paid only after LiqPay confirms the payment and the amount
+  and currency match the order.
+- If the confirmation from LiqPay is late or lost, the plugin asks LiqPay
+  itself. Any order can also be checked with one click.
+- Full and partial refunds from the order screen.
+- Test mode with sandbox keys, which can be shown to store managers only.
+- Separate texts for each language of a multilingual store.
+- Diagnostics and a log for the cases when something goes wrong.
 
 ## Requirements
 
-- WordPress 6.5 or newer
-- PHP 7.4 or newer
-- WooCommerce 8.2 or newer
-- A LiqPay merchant account, payments in UAH, USD or EUR, with the account enabled for the currency the shop sells in
+- WordPress 6.7 or newer
+- WooCommerce 10.0 or newer
+- PHP 8.1 or newer
+- A LiqPay merchant account, store currency UAH, USD or EUR
 
 ## Installation
 
-Install it from the
-[WordPress plugin directory](https://wordpress.org/plugins/vitaliihura-checkout-for-liqpay/),
-or download a release archive from this repository and upload it on the Plugins screen. Then open WooCommerce, Settings, Payments,
-LiqPay, enter the key pair and enable the method. The notification address is sent with every
-payment, so there is nothing to configure on the LiqPay side.
+Install the plugin from the WordPress plugin directory, or download the archive
+from the release on this page and upload it on the Plugins screen.
 
-## About this repository
+Then open WooCommerce > Fluko LiqPay > Settings, enter the keys from your
+LiqPay account and turn on Take payments with LiqPay.
 
-What you see here is the plugin as it ships: the same files a shop receives from the
-WordPress directory, plus `.wordpress-org` with the images for the plugin page. Build
-tooling and the test suite are kept outside it, so nothing that a shop does not need ends
-up on its disk.
+## Help
 
-Bug reports and patches are welcome in the issues.
+Questions go to the
+[support forum](https://wordpress.org/support/plugin/vitaliihura-checkout-for-liqpay/).
+Security issues go to support@vitaliihura.com, see [SECURITY.md](SECURITY.md).
 
-## Privacy
+## For developers
 
-Card numbers, expiry dates and security codes are entered on the LiqPay page and never reach
-the site. What the plugin sends and what it keeps on the order is spelled out in the
-Third-Party Services section of `readme.txt`, and the same wording is offered to the site's
-privacy policy through the WordPress privacy tools.
+The compiled scripts and styles in `assets/dist` are built from `assets/src`:
+
+```bash
+npm ci && npm run build
+```
+
+Actions and filters start with `fluko_liqpay_` and are documented in the code
+with the version that added them. The checkout templates can be copied to
+`yourtheme/vitaliihura-checkout-for-liqpay/` and changed there.
 
 ## License
 
-GPL-2.0-or-later. See [LICENSE](LICENSE).
+GPL-2.0-or-later, see [LICENSE](LICENSE).
