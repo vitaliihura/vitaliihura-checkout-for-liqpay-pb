@@ -17,7 +17,7 @@ defined('ABSPATH') || exit;
 final class AdminUi implements RunsInSafeMode
 {
     public const HANDLE = 'fluko-admin-ui';
-    public const VERSION = '1.4.3';
+    public const VERSION = '1.12.0';
 
     /** Locales that need the cyrillic subset preloaded. */
     private const CYRILLIC = ['uk', 'ru', 'be', 'bg', 'kk', 'mk', 'sr'];

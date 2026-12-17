@@ -1,0 +1,23 @@
+// The preview page inside the Settings tab: the LiqPay method on the styles of
+// the store theme. The frame fits its content, so the page drops the margins
+// and scrollbars of the theme.
+
+html {
+    overflow: hidden;
+}
+
+html,
+body {
+    min-height: 0 !important;
+    margin: 0 !important;
+}
+
+.fluko-liqpay-preview {
+    padding: 16px;
+
+    fieldset {
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+}

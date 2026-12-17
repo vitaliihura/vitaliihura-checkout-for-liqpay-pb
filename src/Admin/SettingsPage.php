@@ -29,7 +29,6 @@ final class SettingsPage implements RunsInSafeMode
         private readonly PluginInfo $info,
         private readonly AdminUi $adminUi,
         private readonly SafeMode $safeMode,
-        private readonly NoticesPanel $notices,
         private readonly OverviewTab $overview,
         private readonly GatewaySettingsTab $settings,
         private readonly DiagnosticsTab $diagnostics,
@@ -57,7 +56,6 @@ final class SettingsPage implements RunsInSafeMode
 
         if (is_string($hook) && $hook !== '') {
             $this->hook = $hook;
-            add_action('load-' . $hook, [$this->notices, 'capture']);
         }
     }
 
@@ -149,6 +147,8 @@ final class SettingsPage implements RunsInSafeMode
                     </form>
                 </div>
             </div>
+            <?php // Core moves the notices of WordPress and other plugins right after this line.?>
+            <hr class="wp-header-end">
 
             <div class="fluko-admin__bar">
                 <nav class="fluko-admin__tabs" aria-label="<?php esc_attr_e('LiqPay sections', 'vitaliihura-checkout-for-liqpay'); ?>">
@@ -157,10 +157,8 @@ final class SettingsPage implements RunsInSafeMode
                             <?php echo $id === $tab ? 'aria-current="page"' : ''; ?>><?php echo esc_html($label); ?></a>
                     <?php endforeach; ?>
                 </nav>
-                <?php $this->notices->renderToggle(); ?>
             </div>
 
-            <?php $this->notices->renderPanel(); ?>
             <?php $this->renderMessages($tab); ?>
 
             <?php

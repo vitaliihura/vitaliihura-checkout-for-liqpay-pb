@@ -77,6 +77,7 @@ final class CheckoutPreview implements RunsInSafeMode
             $asset = is_array($asset) ? $asset : [];
             wp_enqueue_script('fluko-liqpay-checkout-preview', $this->info->url() . 'assets/dist/checkout-preview.js', [StorefrontAssets::HANDLE], is_string($asset['version'] ?? null) ? $asset['version'] : $this->info->version, ['in_footer' => true]);
             wp_localize_script('fluko-liqpay-checkout-preview', 'flukoLiqpayPreview', ['admin' => self::origin(admin_url())]);
+            wp_enqueue_style('fluko-liqpay-checkout-preview', $this->info->url() . 'assets/dist/checkout-preview.css', [], is_string($asset['version'] ?? null) ? $asset['version'] : $this->info->version);
         }, 20);
 
         // The frame document gets its own title; a theme with title-tag support
@@ -99,7 +100,6 @@ final class CheckoutPreview implements RunsInSafeMode
     <meta name="robots" content="noindex, nofollow">
     <title><?php esc_html_e('Preview of the LiqPay method at checkout', 'vitaliihura-checkout-for-liqpay'); ?></title>
     <?php wp_head(); ?>
-    <style>html { overflow: hidden; } html, body { margin: 0 !important; min-height: 0 !important; } .fluko-liqpay-preview { padding: 16px; } .fluko-liqpay-preview fieldset { margin: 0; padding: 0; border: 0; }</style>
 </head>
 <body <?php body_class('woocommerce-checkout woocommerce-page'); ?>>
 <div class="fluko-liqpay-preview" data-fluko-preview-root>
@@ -127,7 +127,7 @@ final class CheckoutPreview implements RunsInSafeMode
     </div>
         <?php else : ?>
     <div class="woocommerce">
-        <form class="checkout woocommerce-checkout" onsubmit="return false">
+        <form class="checkout woocommerce-checkout">
             <div id="payment" class="woocommerce-checkout-payment">
                 <ul class="wc_payment_methods payment_methods methods">
                     <li class="wc_payment_method payment_method_<?php echo esc_attr(Gateway::ID); ?>">

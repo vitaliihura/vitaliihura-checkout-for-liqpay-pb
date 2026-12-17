@@ -4,6 +4,7 @@
  * fits the content. Messages from any other origin are ignored.
  */
 import { applyScheme } from './js/scheme';
+import './checkout-preview.scss';
 
 const admin = (window.flukoLiqpayPreview || {}).admin || '';
 const root = document.querySelector('[data-fluko-preview-root]');
@@ -69,3 +70,8 @@ if (root) {
     height();
     window.addEventListener('load', height);
 }
+
+// The form only shows the method: Enter in it must not send anything.
+root?.querySelector('form')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+});

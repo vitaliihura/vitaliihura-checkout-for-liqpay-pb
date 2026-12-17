@@ -176,7 +176,6 @@ final class Services
             $c->get(PluginInfo::class),
             $c->get(AdminUi::class),
             $c->get(SafeMode::class),
-            new Admin\NoticesPanel(),
             new Admin\OverviewTab($gateway, $c->get(Infrastructure\LiqPay\Credentials::class), $c->get(Admin\ConnectionCheck::class)),
             $c->get(Admin\GatewaySettingsTab::class),
             new Admin\DiagnosticsTab($c->get(Diagnostics::class), $c->get(Infrastructure\LiqPay\Credentials::class)),

@@ -1,4 +1,4 @@
-// fluko-admin-ui 1.4.3
+// fluko-admin-ui 1.12.0
 //
 // Shared behaviour of Fluko admin screens, the script half of admin-ui.scss.
 // Copied into every plugin as assets/src/js/_admin-ui.js and built into
@@ -17,8 +17,14 @@
 // Other scripts may set select.value or selectedIndex directly, the combobox
 // follows. Option changes are picked up by a MutationObserver. For anything
 // else window.flukoAdminUi.refresh(select) redraws one select.
+//
+// Dialog. A button with data-fluko-dialog-open="<id>" opens the dialog of that
+// id with showModal(). A click on the backdrop or on an element with
+// data-fluko-dialog-close closes it, and the focus goes back to the button
+// that opened it. Scripts may open the dialog themselves; the closing rules
+// still apply to every dialog.fluko-dialog.
 
-const VERSION = '1.4.2';
+const VERSION = '1.7.0';
 const SELECTOR = '.fluko-admin select.fluko-field';
 const TYPEAHEAD_MS = 500;
 const PAGE_STEP = 10;
@@ -716,8 +722,169 @@ function fitScrollBoxes() {
         });
 }
 
+// Ordered lists. Up and down buttons move an item, focus stays on the
+// moved item, the first and last buttons that lead nowhere are disabled and
+// a live region names the new position. The list fires change, so save bars
+// see the new order; the order itself is the DOM order of the items.
+function orderButtons(list) {
+    const items = Array.from(
+        list.querySelectorAll(':scope > .fluko-order__item')
+    );
+    items.forEach((item, index) => {
+        const up = item.querySelector('[data-fluko-move="up"]');
+        const down = item.querySelector('[data-fluko-move="down"]');
+        if (up) {
+            up.disabled = index === 0;
+        }
+        if (down) {
+            down.disabled = index === items.length - 1;
+        }
+    });
+    return items;
+}
+
+function orderLists() {
+    document
+        .querySelectorAll('.fluko-admin [data-fluko-order]')
+        .forEach(orderButtons);
+    document.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-fluko-move]');
+        const item = button && button.closest('.fluko-order__item');
+        const list = item && item.parentElement;
+        if (!list || !list.matches('.fluko-admin [data-fluko-order]')) {
+            return;
+        }
+        const up = button.dataset.flukoMove === 'up';
+        const sibling = up
+            ? item.previousElementSibling
+            : item.nextElementSibling;
+        if (!sibling) {
+            return;
+        }
+        list.insertBefore(item, up ? sibling : sibling.nextElementSibling);
+        const items = orderButtons(list);
+        const target = button.disabled
+            ? item.querySelector(`[data-fluko-move="${up ? 'down' : 'up'}"]`)
+            : button;
+        if (target) {
+            target.focus();
+        }
+        const status = list.parentElement.querySelector(
+            '[data-fluko-order-status]'
+        );
+        if (status && list.dataset.flukoMoved) {
+            status.textContent = list.dataset.flukoMoved
+                .replace('%1$s', item.dataset.flukoOrderLabel || '')
+                .replace('%2$d', String(items.indexOf(item) + 1))
+                .replace('%3$d', String(items.length));
+        }
+        list.dispatchEvent(new window.Event('change', { bubbles: true }));
+    });
+}
+
+function dialogs() {
+    const openers = new WeakMap();
+    // Where the press began: a text selection dragged out of a field ends
+    // with a click on the dialog itself, which must not close it.
+    let pressed = null;
+
+    document.addEventListener('pointerdown', (event) => {
+        pressed = event.target;
+    });
+
+    document.addEventListener('click', (event) => {
+        const opener = event.target.closest('[data-fluko-dialog-open]');
+
+        if (opener) {
+            const dialog = document.getElementById(
+                opener.dataset.flukoDialogOpen
+            );
+
+            if (dialog && typeof dialog.showModal === 'function') {
+                event.preventDefault();
+                openers.set(dialog, opener);
+                if (!dialog.open) {
+                    dialog.showModal();
+                }
+            }
+
+            return;
+        }
+
+        const dialog = event.target.closest('dialog.fluko-dialog');
+
+        if (!dialog) {
+            return;
+        }
+
+        // A click on the backdrop lands on the dialog element itself.
+        if (
+            (event.target === dialog && pressed === dialog) ||
+            event.target.closest('[data-fluko-dialog-close]')
+        ) {
+            dialog.close();
+        }
+    });
+
+    document.addEventListener(
+        'close',
+        (event) => {
+            const dialog = event.target;
+
+            if (!(dialog instanceof window.HTMLElement)) {
+                return;
+            }
+
+            const opener = openers.get(dialog);
+
+            if (opener && opener.isConnected) {
+                opener.focus();
+            }
+
+            openers.delete(dialog);
+        },
+        true
+    );
+}
+
+// Hints of fluko-tip show on keyboard focus. Focus that a script gives back
+// after a mouse action, for example when a dialog closed by a click returns
+// it to its button, counts as keyboard focus in browsers, and the hint would
+// hang there. Such focus marks the element quiet until it loses focus.
+function tips() {
+    let pointer = false;
+
+    document.addEventListener(
+        'pointerdown',
+        () => {
+            pointer = true;
+        },
+        true
+    );
+    document.addEventListener(
+        'keydown',
+        () => {
+            pointer = false;
+        },
+        true
+    );
+    document.addEventListener('focusin', (event) => {
+        const tip = event.target.closest?.('.fluko-tip');
+
+        if (tip && pointer) {
+            tip.setAttribute('data-fluko-tip-quiet', '');
+        }
+    });
+    document.addEventListener('focusout', (event) => {
+        event.target.removeAttribute?.('data-fluko-tip-quiet');
+    });
+}
+
 function start() {
     scan(document);
+    dialogs();
+    tips();
+    orderLists();
     saveBarSpace();
     fitScrollBoxes();
     // Screens that add fields later, for example after an AJAX refresh.
